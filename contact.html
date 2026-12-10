@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <title>門市資訊與交通指引 • 宏道柒柒 視障按摩 | 晴天老師 預約須知</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="宏道柒柒視障按摩新北三峽門市交通指南、營業時段說明、一律線上預約須知及常見問答 FAQ。到府按摩服務範圍與車馬費說明。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      margin-bottom: 50px;
+    }
+
+    .info-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+    }
+
+    .info-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .schedule-rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .schedule-rule-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .schedule-rule-table tr:last-child td { border-bottom: none; }
+    .day-badge-col {
+      font-weight: 700;
+      color: #1F2937;
+      width: 25%;
+    }
+
+    .faq-block {
+      margin-top: 50px;
+    }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .faq-q {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .faq-q::before {
+      content: 'Q';
+      color: var(--primary-accent);
+      font-family: var(--font-sans);
+      font-weight: 900;
+    }
+    .faq-a {
+      font-size: 0.95rem;
+      color: #4B5563;
+      line-height: 1.75;
+      padding-left: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站統一頂部導航 -->
+  <header>
+    <div class="container header-wrap">
+      <a href="index.html" class="site-brand">
+        <span class="site-title">宏道柒柒 視障按摩</span>
+        <span class="site-subtitle">HDAO 77 • 晴天老師 傳統整復推拿</span>
+      </a>
+
+      <!-- 手機版右側功能鍵 -->
+      <div class="mobile-header-actions">
+        <a href="schedule.html" class="btn-quick-booking">🗓️ 預約</a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="切換選單">
+          <span id="navToggleIcon">☰</span> <span id="navToggleText">選單</span>
+        </button>
+      </div>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">品牌首頁</a></li>
+          <li><a href="about.html" class="nav-link">關於晴天老師</a></li>
+          <li><a href="services.html" class="nav-link">服務項目與收費</a></li>
+          <li><a href="stories.html" class="nav-link">晴天札記專欄</a></li>
+          <li><a href="charity.html" class="nav-link">公益服務與理念</a></li>
+          <li><a href="contact.html" class="nav-link active">門市資訊與交通</a></li>
+          <li><a href="schedule.html" class="btn-nav-booking">🗓️ 線上即時預約</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 次頁頂部 Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="page-category-tag">Location & Information</span>
+      <h1 class="page-title">門市資訊、交通與預約須知</h1>
+      <p class="page-desc">
+        新北市三峽區門市 • 一律線上預約制 • 雙北桃園到府服務指引
+      </p>
+    </div>
+  </section>
+
+  <!-- 內容區 -->
+  <main class="container content-section">
+    
+    <div class="info-grid">
+      
+      <!-- 門市營業規則 -->
+      <div class="info-card">
+        <h3 class="info-card-title">🕒 門市開放時段規則</h3>
+        <p style="font-size:0.88rem; color:#6B7280; margin-bottom:14px;">
+          晴天老師身兼代表隊救護訓練與專業進修，為維護調理品質，固定時段規範如下：
+        </p>
+
+        <table class="schedule-rule-table">
+          <tbody>
+            <tr>
+              <td class="day-badge-col">週一全天</td>
+              <td style="color:#EF4444; font-weight:600;">⛔ 公休不開放</td>
+              <td style="color:#6B7280; font-size:0.85rem;">全天固定不開放預約</td>
+            </tr>
+            <tr>
+              <td class="day-badge-col">週二</td>
+              <td style="color:#047857; font-weight:600;">🟢 13:30 - 17:30</td>
+              <td style="color:#6B7280; font-size:0.85rem;">午後時段開放（晚間進修／額滿）</td>
+            </tr>
+            <tr>
+              <td class="day-badge-col">週三全天</td>
+              <td style="color:#047857; font-weight:700;">🟢 全天開放預約</td>
+              <td style="color:#6B7280; font-size:0.85rem;">早／中／晚皆可約（特約日除外）</td>
+            </tr>
+            <tr>
+              <td class="day-badge-col">週四</td>
+              <td style="color:#047857; font-weight:600;">🟢 13:30 - 17:30</td>
+              <td style="color:#6B7280; font-size:0.85rem;">午後時段開放（晚間進修／額滿）</td>
+            </tr>
+            <tr>
+              <td class="day-badge-col">週五全天</td>
+              <td style="color:#EF4444; font-weight:600;">⛔ 公休不開放</td>
+              <td style="color:#6B7280; font-size:0.85rem;">全天固定不開放預約</td>
+            </tr>
+            <tr>
+              <td class="day-badge-col">週六</td>
+              <td style="color:#047857; font-weight:600;">🟢 19:00 後開放</td>
+              <td style="color:#6B7280; font-size:0.85rem;">晚間熱門空檔（日間無休假，進修中）</td>
+            </tr>
+            <tr>
+              <td class="day-badge-col">週日</td>
+              <td style="color:#047857; font-weight:600;">🟢 14:00 後開放</td>
+              <td style="color:#6B7280; font-size:0.85rem;">午後與晚間時段開放預約</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px; font-size:0.85rem; color:#4B5563; background:#FAF8F5; padding:10px 14px; border-radius:6px;">
+          💡 <strong>即時變更說明</strong>：上述為常規規則。若老師某天臨時有事額滿或加開時段，皆會第一時間呈現在<a href="schedule.html" style="color:var(--primary-accent); font-weight:700; text-decoration:underline;">【線上預約行事曆】</a>，請以行事曆即時顯示為主。
+        </div>
+      </div>
+
+      <!-- 交通與聯絡資訊 -->
+      <div class="info-card">
+        <h3 class="info-card-title">📍 門市位址與交通指引</h3>
+        
+        <div style="margin-bottom:18px;">
+          <div style="font-weight:700; color:#1F2937; margin-bottom:4px;">門市地點：</div>
+          <p style="color:#4B5563; font-size:0.95rem;">
+            新北市三峽區中山路106巷5號<br>
+            <span style="font-size:0.85rem; color:#9CA3AF;">※ 為維護服務與調理品質，門市一律採線上預約排程制，敬請事先預約。</span>
+          </p>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="font-weight:700; color:#1F2937; margin-bottom:4px;">🚌 大眾運輸指引：</div>
+          <p style="color:#4B5563; font-size:0.92rem; line-height:1.7;">
+            • 搭乘台北捷運板南線至<strong>頂埔站</strong>或<strong>永寧站</strong>，轉乘公車（如 916、922、706、705）直達三峽市區。<br>
+            • 下車後步行約 3~5 分鐘即可抵達。
+          </p>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="font-weight:700; color:#1F2937; margin-bottom:4px;">🚗 自駕停車建議：</div>
+          <p style="color:#4B5563; font-size:0.92rem; line-height:1.7;">
+            周邊設有多處公有及收費停車場，停車便利。
+          </p>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          <div style="font-weight:700; color:#1F2937; margin-bottom:4px;">🚗 到府服務涵蓋區域：</div>
+          <p style="color:#4B5563; font-size:0.92rem; line-height:1.7;">
+            新北市全區（三峽、鶯歌、樹林、板橋、中永和、新店等）、台北市全區及桃園市（桃園區、八德區、龜山區）。車馬費依大眾運輸或計程車車程實報實銷。
+          </p>
+        </div>
+
+        <div style="border-top:1px dashed var(--border-color); padding-top:16px;">
+          <div style="font-weight:700; color:#1F2937; margin-bottom:4px;">預約電話與諮詢：</div>
+          <p style="font-size:0.92rem; color:#4B5563;">
+            一律線上預約制（官方 LINE：<strong style="color:var(--line-green);">@221tnncp</strong>）
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 預約常見問題 FAQ -->
+    <div class="faq-block">
+      <div class="section-title-wrap">
+        <h2 class="section-heading">預約常見問題 (FAQ)</h2>
+        <p class="section-subtext">讓您在前往或預約前，對宏道柒柒的服務有更全面的掌握</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">為什麼宏道柒柒一律採線上預約制，不接過路客？</div>
+        <div class="faq-a">
+          為落實一對一專注服務與隱私保障，每次調理前後皆保留清潔消毒與緩衝時間，避免客人重疊與現場久候。因此敬請務必事先透過線上行事曆或官方 LINE 完成排程。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">到府按摩的車馬費如何計算？需要自備床鋪嗎？</div>
+        <div class="faq-a">
+          車馬費依出發地與實際大眾運輸或計程車費實報實銷，預約時於 LINE 與老師確認。家中一般床鋪、沙發或客廳地墊皆可施作，老師會自備專業防護墊巾與調理工具。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">長照到府功能照護與陪伴，主要提供哪些內容？</div>
+        <div class="faq-a">
+          宋晴天老師具備勞動部照顧服務員單一級技術士合格授證。服務內容包括陪伴看診、辦事，臥床長輩被動肢體關節活動、肌肉伸展舒緩、移位防跌指導、日常身體功能促進及溫暖陪伴。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">初次體驗者或女性朋友，調理前有何建議？</div>
+        <div class="faq-a">
+          建議著寬鬆柔軟無硬扣的運動服或居家服（避免牛仔褲、緊身皮質衣物及帽T，以免影響頸部與背部施作）。施作前請務必主動向晴天老師告知懷孕、近期手術、骨折、脊椎病史或心血管狀況；若有癌症、皮膚傳染問題或急性發炎發燒情況，務必以醫療為先、不強求來按摩，老師亦會依個案體況評估最安全合適的處置。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">如果預約後臨時有突發狀況，可以改期或取消嗎？</div>
+        <div class="faq-a">
+          理解大家偶有不可抗力的行程變更。若需改期或取消，敬請於預約時間前至少 4 小時透過官方 LINE（@221tnncp）傳送訊息告知老師，以便將珍貴的時段釋出給候補排程的朋友。
+        </div>
+      </div>
+    </div>
+
+    <!-- 官方 LINE 綠色加好友專屬卡片 -->
+    <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:12px; padding:32px; text-align:center; margin:40px 0;">
+      <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:#065F46; margin-bottom:8px;">宏道柒柒 官方 LINE 預約服務號</h3>
+      <p style="color:#047857; font-size:0.95rem; margin-bottom:18px;">
+        預約諮詢、排程確認、到府車馬費試算，皆可透過 LINE 一對一與宋晴天老師直接溝通。
+      </p>
+      <div style="display:inline-block; background:#FFFFFF; padding:8px 24px; border-radius:30px; font-weight:700; color:#047857; font-size:1.15rem; margin-bottom:18px; border:1px solid #A7F3D0;">
+        LINE ID: @221tnncp
+      </div>
+      <div>
+        <a href="https://line.me/R/ti/p/@221tnncp" target="_blank" class="btn-line-action">
+          <span>💬 點此立即開啟 LINE 加入好友</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 全站統一頁尾 -->
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-col">
+        <h4>宏道柒柒 視障按摩</h4>
+        <p>國家檢定合格 • 傳統整復推拿 • 專業視障按摩 • 到府長照照護</p>
+        <p>主理人：宋晴天（Sunny Sung）老師</p>
+        <p>門市位址：新北市三峽區中山路106巷5號（預約制，敬請事先線上或 LINE 排程）</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>官方網站分頁導覽</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">品牌首頁</a></li>
+          <li><a href="about.html">關於晴天老師 (Profile)</a></li>
+          <li><a href="services.html">服務項目與收費標準</a></li>
+          <li><a href="stories.html" class="nav-link">晴天札記專欄</a></li>
+          <li><a href="charity.html">公益服務與理念故事</a></li>
+          <li><a href="contact.html">門市位置與常見問答</a></li>
+          <li><a href="schedule.html">即時預約行事曆</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>線上預約與諮詢</h4>
+        <p>為維護調理品質，門市與到府一律採線上預約制。</p>
+        <div class="footer-line-card">
+          <div style="font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">官方 LINE 帳號</div>
+          <div style="color: #34D399; font-size: 1.05rem; font-weight: 700;">@221tnncp</div>
+          <div style="margin-top: 10px;">
+            <a href="https://line.me/R/ti/p/@221tnncp" target="_blank" style="color: #A7F3D0; font-size: 0.85rem; text-decoration: underline;">
+              👉 點此直接加好友對話
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 宏道柒柒 視障按摩 版權所有 • All Rights Reserved. • 符合無障礙閱讀規範</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

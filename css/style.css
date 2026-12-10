@@ -1,0 +1,801 @@
+﻿/* 宏道柒柒 視障按摩 - 官方品牌多頁式旗艦樣式表 (比照捷思身心醫學診所 李旻珊醫師專科風格) */
+:root {
+  --bg-main: #FFFFFF;
+  --bg-alt: #FBFBFA;
+  --bg-card: #FFFFFF;
+  --text-dark: #1F2937;
+  --text-muted: #555555;
+  --text-light: #71717A;
+  --primary-accent: #8C6D37;      /* 典雅醫學金棕 */
+  --primary-hover: #735728;
+  --border-color: #EAE6DF;
+  --line-green: #06C755;
+  --font-serif: 'Noto Serif TC', serif;
+  --font-sans: 'Noto Sans TC', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.85;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+/* =========================================
+   全站統一頂部導航 Header
+   ========================================= */
+header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.header-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 78px;
+}
+
+.site-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: 0.5px;
+}
+
+.site-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #4B5563;
+  padding: 6px 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-accent);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-accent);
+}
+
+.btn-nav-booking {
+  background: var(--primary-accent);
+  color: #FFFFFF !important;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-nav-booking:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   次頁頂部標題區 Banner
+   ========================================= */
+.page-banner {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border-color);
+  padding: 46px 0 34px;
+  text-align: center;
+}
+
+.page-category-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary-accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  letter-spacing: 1px;
+}
+
+.page-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================
+   專用排版區塊 (比照李旻珊醫師 Profile)
+   ========================================= */
+.content-section {
+  padding: 56px 0 70px;
+}
+
+.section-title-wrap {
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--primary-accent);
+}
+
+.section-subtext {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* 列表式資歷（比照李醫師乾淨無贅飾列表） */
+.clean-list {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 12px;
+  color: #374151;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.clean-list li::before {
+  content: '▪';
+  position: absolute;
+  left: 0;
+  color: var(--primary-accent);
+  font-size: 1.2rem;
+  top: -2px;
+}
+
+/* 品牌金句 Quote 區塊 */
+.quote-box {
+  background: #FAF8F5;
+  border-left: 4px solid var(--primary-accent);
+  padding: 24px 28px;
+  border-radius: 0 10px 10px 0;
+  margin: 36px 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 2;
+  color: #2D3748;
+}
+
+/* 價目表 Table */
+.pricing-table-wrap {
+  overflow-x: auto;
+  margin: 28px 0 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pricing-table th {
+  background: #F8F7F4;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: #1A1A1A;
+  font-weight: 700;
+}
+
+.pricing-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pricing-table tr:hover td {
+  background: #FAF9F6;
+}
+
+.price-tag {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--primary-accent);
+  font-size: 1.1rem;
+}
+
+/* 圖文網格 Card Grid */
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 32px 0;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin: 32px 0;
+}
+
+.photo-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.photo-card-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: #F3F4F6;
+}
+
+.photo-card-body {
+  padding: 20px;
+}
+
+.photo-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.photo-card-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* 呼籲行動 Call to action */
+.cta-banner {
+  background: #FAF8F5;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 44px 30px;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.cta-banner h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #1A1A1A;
+  margin-bottom: 10px;
+}
+
+.cta-banner p {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.cta-btn-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary-action {
+  background: var(--primary-accent);
+  color: #FFFFFF !important;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+.btn-primary-action:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-line-action {
+  background: var(--line-green);
+  color: #FFFFFF !important;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+.btn-line-action:hover {
+  background: #05B34C;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   統一頁尾 Footer
+   ========================================= */
+footer {
+  background: #1A1A1A;
+  color: #D1D5DB;
+  padding: 60px 0 30px;
+  margin-top: 60px;
+}
+
+.footer-wrap {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #333333;
+}
+
+.footer-col h4 {
+  font-family: var(--font-serif);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.footer-col p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #9CA3AF;
+  margin-bottom: 8px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #9CA3AF;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.footer-line-card {
+  background: #262626;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 24px;
+  font-size: 0.82rem;
+  color: #6B7280;
+}
+
+/* =========================================
+   手機版與跨裝置優化 (Mobile-First Responsive System)
+   ========================================= */
+
+/* 手機版頂部功能組 */
+.mobile-header-actions {
+  display: none;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  background: #FAF8F5;
+  border: 1px solid var(--border-color);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1A1A1A;
+  cursor: pointer;
+  align-items: center;
+  gap: 6px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-toggle:active {
+  background: #EAE6DF;
+}
+
+/* 經典名言區塊 (Quote Section) */
+.quote-card-container {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 36px;
+  align-items: center;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--bg-alt);
+  padding: 36px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.quote-card-img-wrap {
+  text-align: center;
+}
+
+.quote-card-img {
+  width: 100%;
+  max-width: 180px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  background: #FFF;
+  margin: 0 auto;
+}
+
+/* 品牌由來故事卡片 (Origin Story Card) */
+.origin-story-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+}
+
+/* 標準調理流程網格 (Process Steps Grid) */
+.process-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+/* 手機與平板響應式規則 (<= 860px) */
+@media (max-width: 860px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  /* 頂部導航列：加大加顯眼，好觸控好決策 */
+  .header-wrap {
+    height: 72px;
+    padding: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+
+  .site-title {
+    font-size: 1.18rem;
+    line-height: 1.25;
+  }
+
+  .site-subtitle {
+    font-size: 0.72rem;
+    margin-top: 2px;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* 顯眼加大的手機預約按鈕 */
+  .mobile-header-actions .btn-quick-booking {
+    background: linear-gradient(135deg, #A88344 0%, #7D5C22 100%);
+    color: #FFFFFF !important;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(140, 109, 55, 0.35);
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .mobile-header-actions .btn-quick-booking:active {
+    transform: scale(0.96);
+  }
+
+  /* 顯眼加大的手機選單按鈕 */
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 2px solid #8C6D37;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #1A1A1A;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  .mobile-nav-toggle:active {
+    background: #FAF8F5;
+    transform: scale(0.96);
+  }
+
+  /* 導航選單下拉抽屜：大字體大點擊區域 */
+  .nav-menu {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 0 20px;
+    border-bottom: 4px solid var(--primary-accent);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+    display: none;
+    z-index: 9999;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 15px 24px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #1F2937;
+    border-bottom: 1px solid #F3F4F6;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: #FAF8F5;
+    color: var(--primary-accent);
+    border-left: 4px solid var(--primary-accent);
+  }
+
+  .nav-link.active::after {
+    display: none;
+  }
+
+  .btn-nav-booking {
+    margin: 12px 18px 4px;
+    justify-content: center;
+    padding: 12px;
+    font-size: 1.02rem;
+    border-radius: 8px;
+  }
+
+  /* Hero 視覺區塊 */
+  .hero-section {
+    padding: 36px 0 44px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.35;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* 經典名言區塊：單欄上下垂直排列，圖置中在上，字寬闊在下，好讀舒適！ */
+  .quote-card-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 18px;
+    text-align: center;
+  }
+
+  .quote-card-img {
+    max-width: 130px;
+  }
+
+  .quote-box {
+    margin: 0;
+    padding: 0;
+    border-left: none;
+    font-size: 1.02rem;
+    line-height: 1.95;
+    text-align: justify;
+    color: #2D3748;
+  }
+
+  /* 品牌故事卡片 */
+  .origin-story-card {
+    padding: 24px 18px;
+  }
+
+  .origin-story-card h3 {
+    font-size: 1.35rem;
+    line-height: 1.45;
+  }
+
+  .origin-story-card p {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    text-align: justify;
+  }
+
+  /* 認證與資格徽章 */
+  .credentials-strip {
+    padding: 24px 0;
+  }
+
+  .cred-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* 通用網格與區塊 */
+  .card-grid-3, .card-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .process-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .story-hero {
+    padding: 24px 18px;
+    margin: 24px 0;
+  }
+
+  .page-banner {
+    padding: 34px 0 24px;
+  }
+
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .page-desc {
+    font-size: 0.92rem;
+  }
+
+  .cta-banner {
+    padding: 30px 18px;
+  }
+
+  .cta-banner h3 {
+    font-size: 1.35rem;
+  }
+
+  .cta-btn-group a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 頁尾 */
+  footer {
+    padding: 40px 0 24px;
+    margin-top: 40px;
+  }
+
+  .footer-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cred-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .process-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

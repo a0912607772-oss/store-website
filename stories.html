@@ -1,0 +1,431 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>晴天札記 • 經絡衛教與生命故事｜宏道柒柒 視障專業按摩</title>
+  <meta name="description" content="宏道柒柒晴天老師的生命故事、視障盲棒國手防護歷程、長照到府陪伴紀錄與專業經絡徒手衛教專欄。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .story-hero {
+      background: linear-gradient(135deg, #1b365d 0%, #0f2027 100%);
+      color: #ffffff;
+      padding: 60px 20px 45px;
+      text-align: center;
+    }
+    .story-hero h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #f7fafc;
+    }
+    .story-hero p {
+      font-size: 1.05rem;
+      color: #cbd5e0;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    .story-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px auto 10px;
+      max-width: 900px;
+    }
+    .filter-btn-story {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid #d4af37;
+      background: #ffffff;
+      color: #1b365d;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .filter-btn-story.active, .filter-btn-story:hover {
+      background: #d4af37;
+      color: #ffffff;
+    }
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 35px;
+    }
+    .article-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(27,54,93,0.12);
+    }
+    .article-img-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: #edf2f7;
+    }
+    .article-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .article-card:hover .article-img {
+      transform: scale(1.04);
+    }
+    .article-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #718096;
+      margin-bottom: 10px;
+    }
+    .article-category {
+      background: #f7fafc;
+      color: #1b365d;
+      border: 1px solid #cbd5e0;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .article-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .article-excerpt {
+      font-size: 0.94rem;
+      color: #4a5568;
+      line-height: 1.7;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+    .article-footer {
+      border-top: 1px solid #edf2f7;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-read-more {
+      color: #1b365d;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-read-more:hover {
+      color: #d4af37;
+    }
+    /* 文章彈窗 Modal */
+    .article-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 99999;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .article-modal.active {
+      display: flex;
+    }
+    .article-modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 26px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #a0aec0;
+      transition: color 0.2s;
+    }
+    .modal-close-btn:hover {
+      color: #1a202c;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo-area">
+        <a href="index.html" class="brand-title">宏道柒柒 視障按摩</a>
+        <span class="brand-subtitle">經絡調理 • 運動按摩防護 • 長照到府</span>
+      </div>
+      <nav class="main-nav">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">品牌首頁</a></li>
+          <li><a href="about.html" class="nav-link">關於晴天老師</a></li>
+          <li><a href="services.html" class="nav-link">服務項目與收費</a></li>
+          <li><a href="stories.html" class="nav-link active">晴天札記專欄</a></li>
+          <li><a href="charity.html" class="nav-link">公益服務與理念</a></li>
+          <li><a href="contact.html" class="nav-link">門市資訊與交通</a></li>
+          <li><a href="schedule.html" class="btn-nav-booking">🗓️ 線上即時預約</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero 區塊 -->
+  <section class="story-hero">
+    <div class="container">
+      <h1>☀️ 晴天札記 • 故事與衛教專欄</h1>
+      <p>傾聽雙手觸摸到的生命溫度。這裡記錄了宋晴天老師在運動員防護、長照到府陪伴、盲人棒球國際賽事與經絡舒緩的真實生活紀實。</p>
+    </div>
+  </section>
+
+  <!-- 主內容區 -->
+  <main class="container" style="padding: 40px 20px 80px;">
+    <!-- 分類標籤切換 -->
+    <div class="story-filter-bar">
+      <button class="filter-btn-story active" onclick="filterArticles('all')">🌟 全部札記</button>
+      <button class="filter-btn-story" onclick="filterArticles('baseball')">⚾ 盲棒國手與運動防護</button>
+      <button class="filter-btn-story" onclick="filterArticles('longterm')">🏡 長照到府與安養陪伴</button>
+      <button class="filter-btn-story" onclick="filterArticles('health')">💆 經絡調理與養生衛教</button>
+      <button class="filter-btn-story" onclick="filterArticles('life')">🌱 生命隨筆與感謝</button>
+    </div>
+
+    <!-- 文章卡片清單 (支援動態載入與後台發布) -->
+    <div class="articles-grid" id="articlesGrid">
+      <!-- 預設精彩故事 -->
+    </div>
+  </main>
+
+  <!-- 閱讀完整文章 Modal 彈窗 -->
+  <div class="article-modal" id="articleModal" onclick="closeArticleModal(event)">
+    <div class="article-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeArticleModal()">&times;</button>
+      <div id="modalCategory" class="article-category" style="display:inline-block; margin-bottom:12px;">分類</div>
+      <h2 id="modalTitle" style="font-family:'Noto Serif TC', serif; font-size:1.6rem; color:#1a202c; margin-bottom:14px; line-height:1.4;">標題</h2>
+      <div id="modalMeta" style="font-size:0.85rem; color:#718096; margin-bottom:20px;">發布時間</div>
+      <div id="modalImgWrap" style="margin-bottom:20px; border-radius:10px; overflow:hidden; max-height:360px;">
+        <img id="modalImg" src="" alt="文章配圖" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div id="modalBody" style="font-size:1.02rem; line-height:1.85; color:#2d3748; white-space:pre-line;">
+        文章內文...
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h3>宏道柒柒 視障按摩</h3>
+        <p>新北市三峽區中山路106巷5號（預約制，敬請事先線上或 LINE 排程）</p>
+        <p>官方預約諮詢 LINE ID：<strong>@221tnncp</strong></p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">品牌首頁</a> •
+        <a href="about.html">關於晴天老師</a> •
+        <a href="services.html">服務項目</a> •
+        <a href="stories.html">晴天札記</a> •
+        <a href="charity.html">公益服務</a> •
+        <a href="schedule.html">線上預約</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 宏道柒柒 視障按摩 版權所有｜嚴格遵循真實性標準，杜絕任何未經核實之虛構內容</p>
+    </div>
+  </footer>
+
+  <script>
+    // 預設與本地存儲的文章資料庫 (晴天老師真實故事專欄)
+    const DEFAULT_ARTICLES = [
+      {
+        id: "story-origin",
+        category: "life",
+        categoryName: "生命隨筆與品牌傳承",
+        title: "宏道初心 • 父志傳承：為什麼叫「宏道柒柒」？",
+        date: "2026-11-29",
+        image: "images/brand-illustration.jpg",
+        excerpt: "「宏道」這兩個字，承載著父親一生的懸壺心血，更是我指尖溫度的源頭。源自父親的故鄉三峽弘道里，從「宏道傳統療法」與「宏道中藥房」，到今日的「宏道柒柒」...",
+        body: `「宏道」這兩個字，承載著父親一生的懸壺心血，更是我指尖溫度的源頭。
+
+很多人常好奇問我：「晴天老師，店名為什麼叫『宏道柒柒』？」
+
+「宏道」的最初起點，來自新北三峽的弘道里——那是我父親的故鄉。
+
+我的父親是一位中醫師。早年父親從弘道里出發，懷抱著宏揚醫道、濟世救人的初心，創立了「宏道傳統療法」與「宏道中藥房」。從小在充滿草藥香、針石與脈枕的環境中長大，耳濡目染看著父親以仁心仁術為前來求助的鄉親切脈調理、推拿解痛。那時候我還不懂太深奧的經絡醫理，但父親專注為患者探穴導引的神情、以及鄉親離開時眉頭舒展的笑容，深深烙印在我的童年記憶中。
+
+後來，因著視覺的退化，我走進了黑暗；但父親留給我的醫者仁心與「宏道」精神，卻成了我心中最明亮、最堅定的一盞燈。
+
+上帝關上了我眼前的窗，卻將千百種感知凝聚在我的十指指尖。我承接了父親對人體經絡調理的堅持，考取了國家級傳統整復推拿、專業按摩、照顧服務員與衛福部合格急救技術員證照，更走進國立台北護理健康大學健康事業管理系與海大健康照護社工系深造，將父親傳承的傳統醫道思維，揉合現代醫學解剖與嚴謹防護標準。
+
+取名為「宏道柒柒」，既是為了銘記父親創立「宏道傳統療法」與「宏道中藥房」的醫者初心與鄉土根源，也寄託了我以雙手自立謀生、服務大眾的堅毅力量。
+
+在這裡，每一次雙手的起落，不僅是一份專業的經絡調理，更是一份父子相承、想讓每位踏進門的朋友都能身心安歇的溫暖承諾。`
+      },
+      {
+        id: "story-1",
+        category: "baseball",
+        categoryName: "盲棒國手與運動防護",
+        title: "從國家隊選手到場邊救護：守護盲人棒球隊友的奔馳與安全",
+        date: "2026-11-20",
+        image: "images/volunteer-baseball-medic.jpg",
+        excerpt: "身為 WBSC 世界盲人棒球錦標賽 CT 國家代表隊國手兼隨隊急救技術員，在全國盲人棒球錦標賽場邊執勤醫護組時，每位選手在球場上的拚勁，都是我精進救護與防護手法的最大動力...",
+        body: `在全國盲人棒球秋季錦標賽的會場上，我穿著 CT 國家隊的防風外套，坐在掛著「醫護組」布條的救護帳篷前。
+        
+盲人棒球是一項速度與聽覺極限挑戰的運動，選手們戴著眼罩，全憑聽覺去追尋那顆發出蜂鳴聲的特製棒球，全力奔向發出聲音的壘包。場上的衝刺、撲壘，伴隨而來的是肌肉急性拉傷、擦傷或碰撞的風險。
+
+作為場上的選手，我深知每一次揮棒與撲接的渴望；而作為具備衛福部核發合格授證的急救技術員，我的責任是確保每一位隊友都能平安走下球場。
+
+「晴天，我的小腿有點抽筋緊繃！」一位剛跑回本壘的隊友扶著腿坐下。我立刻上前評估循環與張力，運用運動按摩手技精準舒緩他的比目魚肌與腓腸肌硬結，並指導他在局間適當補水與被動伸展。看著隊友再次踏上球場露出笑容，這份守護隊友的踏實感，是我投入推拿與救護領域最珍貴的初衷。`
+      },
+      {
+        id: "story-2",
+        category: "longterm",
+        categoryName: "長照到府與安養陪伴",
+        title: "走進長照安養機構：用手心的溫熱，融化長輩的僵縮與孤寂",
+        date: "2026-11-15",
+        image: "images/volunteer-elderly.jpg",
+        excerpt: "在逢運長照安養機構服務的午後，穿上志工背心，牽起長輩長年臥床而冰冷僵縮的手指。長照服務不單是肢體活動，更是被傾聽與尊嚴的重拾...",
+        body: `每個月走進長照安養機構與日照中心，是我長年堅持的重要承諾。
+
+在機構裡，許多長輩因長期臥床或中風失能，肢體末梢容易冰冷、肌肉萎縮，關節也常常出現攣縮現象。推拿師與照顧服務員的專業，在於理解神經生理與人體解剖結構，以極度溫和、絕不強拉硬拽的被動關節活動，順著經絡與淋巴循序引導。
+
+「阿嬤，手放輕鬆喔，我們慢慢把肩膀舒展開來...」
+當我用溫熱的掌心輕輕包覆阿嬤的手腕，一邊做著溫和的舒緩推撫，一邊陪她聊著年輕時的故事。阿嬤原本緊繃的眉頭逐漸放鬆，臉上露出了久違的笑容。
+
+長照到府與安養機構服務，最動人的地方從來不只是技術，而是那份「陪伴看診、日常傾聽與溫暖支持」的心意。能讓長輩重拾被關懷的尊嚴，再辛苦都值得。`
+      },
+      {
+        id: "story-3",
+        category: "health",
+        categoryName: "經絡調理與養生衛教",
+        title: "視障推拿師的指尖觸感：如何精確感知微小的深層肌筋膜硬結？",
+        date: "2026-11-05",
+        image: "images/massage-technique-1.jpg",
+        excerpt: "常常有初次來到三峽宏道柒柒的顧客驚訝地問：「晴天老師，你怎麼手一摸就知道我的膏肓和肩胛骨內側發炎卡住了？」這背後是無數次苦練與敏銳指尖的觸覺沉澱...",
+        body: `很多朋友初次來到宏道柒柒調理時，常會驚訝地問：「晴天老師，你怎麼手輕輕一碰，就知道我哪裡肌肉卡住、哪條經絡氣血不順？」
+
+因為視覺上的不便，上帝給了視障專業推拿師更專注的心靈與異常敏銳的指尖觸覺。在長達數千小時的訓練中，我們閉上雙眼，所有的注意力都凝聚在指腹的神經末梢。
+
+健康的肌肉質地應當如剛發酵好的麵團般飽滿且具彈性；而長年久坐、低頭滑手機或勞損的肌肉，則會在肌纖維深層形成條索狀的硬結（Trigger Points）、甚至鈣化發炎。
+
+在宏道柒柒，我們不倡導讓人痛到流淚的暴力硬壓，而是循著人體經絡穴道，透過柔韌深透的揉捻與滾法，由淺入深層層化解肌肉深處的氣滯血瘀。每一次的放鬆，都是身體與指尖最真誠的對話。`
+      }
+    ];
+
+    // 初始化載入文章（結合 localStorage）
+    function getStoredArticles() {
+      const stored = localStorage.getItem('772_custom_articles');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          return [...parsed, ...DEFAULT_ARTICLES];
+        } catch(e) {
+          return DEFAULT_ARTICLES;
+        }
+      }
+      return DEFAULT_ARTICLES;
+    }
+
+    function renderArticles(filter = 'all') {
+      const container = document.getElementById('articlesGrid');
+      const articles = getStoredArticles();
+      const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#718096;">目前該分類暫無新文章，歡迎持續關注晴天老師的生活紀實！</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(a => `
+        <article class="article-card">
+          <div class="article-img-wrap">
+            <img src="${a.image || 'images/brand-illustration.jpg'}" alt="${a.title}" class="article-img">
+          </div>
+          <div class="article-content">
+            <div class="article-meta">
+              <span class="article-category">${a.categoryName}</span>
+              <span>📅 ${a.date}</span>
+            </div>
+            <h3 class="article-title">${a.title}</h3>
+            <p class="article-excerpt">${a.excerpt}</p>
+            <div class="article-footer">
+              <span class="btn-read-more" onclick="openArticleModal('${a.id}')">閱讀全文 ➔</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterArticles(cat) {
+      document.querySelectorAll('.filter-btn-story').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      renderArticles(cat);
+    }
+
+    function openArticleModal(id) {
+      const articles = getStoredArticles();
+      const a = articles.find(item => item.id === id);
+      if (!a) return;
+
+      document.getElementById('modalCategory').innerText = a.categoryName;
+      document.getElementById('modalTitle').innerText = a.title;
+      document.getElementById('modalMeta').innerText = `發布日期：${a.date} • 作者：宋晴天 老師`;
+      document.getElementById('modalImg').src = a.image || 'images/brand-illustration.jpg';
+      document.getElementById('modalBody').innerText = a.body;
+
+      document.getElementById('articleModal').classList.add('active');
+    }
+
+    function closeArticleModal(e) {
+      if (!e || e.target.id === 'articleModal' || e.target.classList.contains('modal-close-btn')) {
+        document.getElementById('articleModal').classList.remove('active');
+      }
+    }
+
+    // 初始化渲染
+    document.addEventListener('DOMContentLoaded', () => {
+      renderArticles('all');
+    });
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

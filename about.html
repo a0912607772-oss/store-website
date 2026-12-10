@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <title>主理人介紹 • 宋晴天 老師 | 宏道柒柒 視障按摩</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="宏道柒柒主理人宋晴天老師個人專業檔案。具備WBSC盲人棒球國家代表隊球員兼隨隊急救技術員資歷，持有勞動部傳統整復推拿、按摩技術士、照顧服務員及衛福部EMT急救技術士證照。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 50px;
+      align-items: flex-start;
+      padding: 50px 0 60px;
+    }
+
+    .profile-sidebar {
+      position: sticky;
+      top: 100px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .profile-avatar {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin-bottom: 4px;
+    }
+
+    .profile-eng-name {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      margin-bottom: 14px;
+    }
+
+    .profile-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .profile-tag {
+      background: #F3F4F6;
+      color: #374151;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .sidebar-reserve-btn {
+      width: 100%;
+      background: var(--primary-accent);
+      color: #FFFFFF !important;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: block;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .sidebar-reserve-btn:hover { background: var(--primary-hover); }
+
+    .sidebar-line-btn {
+      width: 100%;
+      background: var(--line-green);
+      color: #FFFFFF !important;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: block;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    .sidebar-line-btn:hover { background: #05B34C; }
+
+    .sidebar-social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.85rem;
+    }
+    .sidebar-social-links a {
+      color: var(--primary-accent);
+      font-weight: 600;
+    }
+    .sidebar-social-links a:hover { text-decoration: underline; }
+
+    .section-block {
+      margin-bottom: 40px;
+    }
+
+    .lead-paragraph {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #374151;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .profile-layout { grid-template-columns: 1fr; gap: 36px; }
+      .profile-sidebar { position: static; max-width: 380px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 全站統一頂部導航 -->
+  <header>
+    <div class="container header-wrap">
+      <a href="index.html" class="site-brand">
+        <span class="site-title">宏道柒柒 視障按摩</span>
+        <span class="site-subtitle">HDAO 77 • 晴天老師 傳統整復推拿</span>
+      </a>
+
+      <!-- 手機版右側功能鍵 -->
+      <div class="mobile-header-actions">
+        <a href="schedule.html" class="btn-quick-booking">🗓️ 預約</a>
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="切換選單">
+          <span id="navToggleIcon">☰</span> <span id="navToggleText">選單</span>
+        </button>
+      </div>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">品牌首頁</a></li>
+          <li><a href="about.html" class="nav-link active">關於晴天老師</a></li>
+          <li><a href="services.html" class="nav-link">服務項目與收費</a></li>
+          <li><a href="stories.html" class="nav-link">晴天札記專欄</a></li>
+          <li><a href="charity.html" class="nav-link">公益服務與理念</a></li>
+          <li><a href="contact.html" class="nav-link">門市資訊與交通</a></li>
+          <li><a href="schedule.html" class="btn-nav-booking">🗓️ 線上即時預約</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 次頁頂部 Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="page-category-tag">Practitioner Profile</span>
+      <h1 class="page-title">主理人介紹 • 宋晴天 老師</h1>
+      <p class="page-desc">以指尖淬鍊技術，在專業中傾注溫度。陪伴每一位走進門的朋友重拾身心輕盈與健康活力。</p>
+    </div>
+  </section>
+
+  <!-- Profile 雙欄內容區 -->
+  <main class="container">
+    <div class="profile-layout">
+      
+      <!-- 左側：肖像卡片與行動列 -->
+      <aside class="profile-sidebar">
+        <img src="images/sunny-formal.jpg" alt="宋晴天 老師" class="profile-avatar" style="width:100%; height:auto; object-fit:cover; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.08);">
+        <h2 class="profile-name">宋晴天 老師</h2>
+        <div class="profile-eng-name">Sunny Sung</div>
+        
+        <div class="profile-tag-list">
+          <span class="profile-tag">WBSC CT國手</span>
+          <span class="profile-tag">傳統整復推拿</span>
+          <span class="profile-tag">專業視障按摩</span>
+          <span class="profile-tag">EMT急救技術士</span>
+          <span class="profile-tag">照顧服務員</span>
+        </div>
+
+        <p style="font-size:0.85rem; color:#6B7280; line-height:1.6; margin-bottom:14px;">
+          新北市三峽區中山路106巷5號<br>
+          門市預約調理 • 雙北桃園到府服務
+        </p>
+
+        <a href="schedule.html" class="sidebar-reserve-btn">🗓️ 線上即時排程預約</a>
+        <a href="https://line.me/R/ti/p/@221tnncp" target="_blank" class="sidebar-line-btn">💬 LINE 官方帳號預約</a>
+
+        <div class="sidebar-social-links">
+          <a href="https://www.instagram.com/772massage/" target="_blank">Instagram</a>
+          <span>•</span>
+          <a href="https://youtu.be/3Odf8dX74VQ" target="_blank">哩嘛幫幫盲</a>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--border-color);">
+          <img src="images/brand-illustration.jpg" alt="宏道柒柒 品牌手繪意象" style="width: 100%; max-width: 170px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.04);">
+          <div style="font-size: 0.78rem; color: #8C827A; margin-top: 6px;">晴天 • 柒柒溫暖陪伴</div>
+        </div>
+      </aside>
+
+      <!-- 右側：專業經歷與資格清單（完全依據本人提供資歷審核） -->
+      <div class="profile-main-content">
+        
+        <!-- 主理人理念 -->
+        <div class="section-block">
+          <div class="section-title-wrap">
+            <h3 class="section-heading">主理人理念</h3>
+          </div>
+          <p class="lead-paragraph">
+            「因為自己曾淋過雨、濕透了鞋，所以總想在風雨中為別人撐起一把傘，傾盡所能交付專業。」
+          </p>
+          <p class="lead-paragraph">
+            視障朋友在觸覺與手感上的敏銳度，是不可多得的珍貴天賦。在科技企業駐點調理、醫療院所志工服務與國家隊隨隊急救歷練中，我深知現代人因緊湊生活與高壓工作所累積的深層肌筋膜緊繃與肌肉勞損。在「宏道柒柒」，我們堅持順應人體肌理與經絡走向，透過沉穩精準的循序點壓、筋膜鬆解與專業手法，交付一份最令人踏實放心的調理體驗。
+          </p>
+        </div>
+
+        <!-- 重要經歷 (完全依據提供之真實經歷) -->
+        <div class="section-block">
+          <div class="section-title-wrap">
+            <h3 class="section-heading">重要專業經歷</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>宏道柒柒 視障按摩</strong> 主理推拿師</li>
+            <li><strong>WBSC 世界盲人棒球台灣 CT 國家代表隊</strong> 國手球員 兼 隨隊急救技術員（EMT）</li>
+            <li><strong>尖點科技股份有限公司</strong> 駐點調理保健師</li>
+            <li><strong>英業達股份有限公司</strong> 任聘 調理按摩師</li>
+            <li><strong>土城長庚醫院 視障按摩小站</strong> 行政志工 / 視障按摩師</li>
+            <li><strong>機場捷運 摩力充電站視障按摩</strong> 行政志工 / 視障按摩師</li>
+            <li><strong>新北市視障協會</strong> 理事</li>
+          </ul>
+        </div>
+
+        <!-- 國家級考照與專業合格授證 -->
+        <div class="section-block">
+          <div class="section-title-wrap">
+            <h3 class="section-heading">專業證照 • 國家級合格授證</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>勞動部</strong> 傳統整復推拿 單一級技術士證照</li>
+            <li><strong>勞動部</strong> 按摩技術士合格證照</li>
+            <li><strong>勞動部</strong> 照顧服務員 單一級技術士證照</li>
+            <li><strong>衛生福利部</strong> EMT 急救技術士（EMT-1 初級救護技術員）合格授證</li>
+          </ul>
+        </div>
+
+        <!-- 學歷與專業研習 -->
+        <div class="section-block">
+          <div class="section-title-wrap">
+            <h3 class="section-heading">學歷背景</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>國立臺北護理健康大學</strong> 健康事業管理系</li>
+            <li><strong>台北海洋科技大學（台北海大）</strong> 健康照護與社會工作學系</li>
+          </ul>
+        </div>
+
+        <!-- 榮譽紀錄與志工服務 -->
+        <div class="section-block">
+          <div class="section-title-wrap">
+            <h3 class="section-heading">榮譽紀事與公益服務</h3>
+          </div>
+          <ul class="clean-list">
+            <li><strong>115 年美式盲棒推廣賽</strong> 冠軍（身兼參賽球員與賽事醫護組救護員）</li>
+            <li><strong>YouTube《哩嘛幫幫盲》</strong> 推廣身障運動影音紀錄（視障跑者與陪跑員的信賴）</li>
+            <li>長期投身弱勢與經濟不利群體公益教學，輔導傳統整復推拿與按摩技術士考照</li>
+            <li>定期走訪安養護機構，提供長輩關節活動與經絡舒緩公益陪伴服務</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 底部行動呼籲 CTA -->
+  <section class="container" style="padding-bottom: 50px;">
+    <div class="cta-banner">
+      <h3>歡迎預約體驗 晴天老師的專業手感</h3>
+      <p>門市一律採線上預約制。每週三全天、週六 19:00 後、週日 14:00 後及平日開放時段皆可排程。</p>
+      <div class="cta-btn-group">
+        <a href="schedule.html" class="btn-primary-action">
+          <span>🗓️ 前往即時預約行事曆</span>
+        </a>
+        <a href="services.html" class="btn-action-top" style="padding:12px 24px; font-size:1rem; border-radius:6px; background:#FFFFFF;">
+          <span>查看服務項目與收費價目 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全站統一頁尾 -->
+  <footer>
+    <div class="container footer-wrap">
+      <div class="footer-col">
+        <h4>宏道柒柒 視障按摩</h4>
+        <p>國家檢定合格 • 傳統整復推拿 • 專業視障按摩 • 到府長照照護</p>
+        <p>主理人：宋晴天（Sunny Sung）老師</p>
+        <p>門市位址：新北市三峽區鳶山里中山路106巷5號（預約制，敬請事先線上或 LINE 排程）</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>官方網站分頁導覽</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">品牌首頁</a></li>
+          <li><a href="about.html">關於晴天老師 (Profile)</a></li>
+          <li><a href="services.html">服務項目與收費標準</a></li>
+          <li><a href="stories.html" class="nav-link">晴天札記專欄</a></li>
+          <li><a href="charity.html">公益服務與理念故事</a></li>
+          <li><a href="contact.html">門市位置與常見問答</a></li>
+          <li><a href="schedule.html">即時預約行事曆</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>線上預約與諮詢</h4>
+        <p>為維護調理品質，門市與到府一律採線上預約制。</p>
+        <div class="footer-line-card">
+          <div style="font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">官方 LINE 帳號</div>
+          <div style="color: #34D399; font-size: 1.05rem; font-weight: 700;">@221tnncp</div>
+          <div style="margin-top: 10px;">
+            <a href="https://line.me/R/ti/p/@221tnncp" target="_blank" style="color: #A7F3D0; font-size: 0.85rem; text-decoration: underline;">
+              👉 點此直接加好友對話
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 宏道柒柒 視障按摩 版權所有 • All Rights Reserved. • 符合無障礙閱讀規範</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
