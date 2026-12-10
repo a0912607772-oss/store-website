@@ -803,6 +803,94 @@
       display: block;
     }
 
+    /* 批次勾選時段控制台 */
+    .batch-section-box {
+      background: #ffffff;
+      border: 1.5px solid #e5dcce;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .batch-section-title {
+      font-weight: 900;
+      font-size: 0.96em;
+      color: var(--ink-black);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .batch-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .batch-mini-btn {
+      background: #f8f3e8;
+      border: 1px solid var(--gold-mid);
+      color: var(--ink-black);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.80em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .batch-mini-btn:hover {
+      background: var(--gold-bright);
+      color: #fff;
+    }
+    .batch-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+    .batch-days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 6px;
+    }
+    .batch-check-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 8px;
+      background: #faf6ee;
+      border: 1.5px solid #d6cbb8;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82em;
+      font-weight: 700;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .batch-check-chip input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #1c1917;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .batch-check-chip.checked {
+      background: #1c1917;
+      color: #f4d98c;
+      border-color: var(--gold-bright);
+    }
+    .batch-check-chip.slot-booked {
+      border-style: dashed;
+      opacity: 0.85;
+    }
+    .batch-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 8px;
+    }
+
     .tag-cloud {
       display: flex;
       flex-wrap: wrap;
@@ -998,8 +1086,11 @@
         <button id="manageServicesBtn" class="luxury-btn admin-only" onclick="toggleServicesVault()">
           📋 調整預約項目
         </button>
-        <button class="luxury-btn" id="batchWeeklyBtn" class="luxury-btn admin-only" onclick="toggleWeeklyBatchVault()" style="background: var(--gold-dark); color: #fff; border-color: var(--gold-bright);">
+        <button class="luxury-btn admin-only" id="batchWeeklyBtn" onclick="toggleWeeklyBatchVault()" style="background: var(--gold-dark); color: #fff; border-color: var(--gold-bright);">
           ⚡ 設定每週有空規律
+        </button>
+        <button class="luxury-btn admin-only" id="batchCheckSlotsBtn" onclick="toggleBatchCheckVault()" style="background: #1c1917; color: #f4d98c; border-color: var(--gold-bright);">
+          ☑️ 批次勾選時段（一次黑掉）
         </button>
         <button class="luxury-btn" id="filterOnlyAvailBtn" onclick="toggleOnlyAvail()">
           🟢 僅看有空（可預約）
@@ -1014,7 +1105,7 @@
   <main class="container">
 
     <!-- 項目管理庫抽屜 -->
-    <div class="services-vault" id="servicesVault" class="services-vault admin-only">
+    <div class="services-vault admin-only" id="servicesVault">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <strong style="color: var(--ink-black); font-size: 1.1em;">📋 晴天老師 預約項目設定庫</strong>
         <span style="font-size: 0.85em; color: var(--gold-dark); font-weight: 700;">在此設定的項目，全站下拉選單會即時更新</span>
@@ -1029,7 +1120,7 @@
     </div>
 
     <!-- 每週有空規律批次設定抽屜 -->
-    <div class="services-vault" id="weeklyBatchVault" class="services-vault admin-only" style="border: 2px solid var(--gold-bright); background: #fffcf5;">
+    <div class="services-vault admin-only" id="weeklyBatchVault" style="border: 2px solid var(--gold-bright); background: #fffcf5;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
         <div>
           <strong style="color: var(--ink-black); font-size: 1.15em;">⚡ 晴天老師 每週有空時間規律設定</strong>
@@ -1072,6 +1163,57 @@
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
         <button class="luxury-btn" onclick="applyWeeklyRulesToMonth()" style="background: var(--gold-dark); color: #fff; font-weight: 800; padding: 10px 20px; font-size: 0.95em;">
           ⚡ 一鍵套用這份每週規律至 12 月整月
+        </button>
+      </div>
+    </div>
+
+    <!-- 批次勾選時段控制台抽屜（一次打勾多個時段與日期，一次黑掉／開放） -->
+    <div class="services-vault admin-only" id="batchCheckVault" style="border: 2.5px solid #1c1917; background: #fffdf8;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div>
+          <strong style="color: var(--ink-black); font-size: 1.15em;">☑️ 批次勾選時段控制台（一次打勾・一次黑掉）</strong>
+          <div style="font-size: 0.85em; color: var(--gold-dark); margin-top: 2px;">先勾選日期（可單選或多選），再一次打勾多個時段，按一下即可全部黑掉或恢復開放！</div>
+        </div>
+        <button class="close-btn" onclick="toggleBatchCheckVault()">✕</button>
+      </div>
+
+      <div class="batch-section-box">
+        <div class="batch-section-title">
+          <span>📅 步驟 1：勾選要調整的日期（已選 <span id="batchDaysCount" style="color: #991b1b;">0</span> 天）</span>
+          <div class="batch-quick-row" style="margin-bottom: 0;">
+            <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('all')">全選 31 天</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('weekdays')">只選平日 (一~五)</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('weekend')">只選週末 (六日)</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('none')">清除日期</button>
+          </div>
+        </div>
+        <div class="batch-days-grid" id="batchDaysGrid"></div>
+      </div>
+
+      <div class="batch-section-box">
+        <div class="batch-section-title">
+          <span>⏰ 步驟 2：勾選要批次處理的時段（已勾 <span id="batchSlotsCount" style="color: #991b1b;">0</span> 個時段）</span>
+          <div class="batch-quick-row" style="margin-bottom: 0;">
+            <button type="button" class="batch-mini-btn" onclick="selectBatchSlotsPreset('morning')">上午 (09:00-11:30)</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchSlotsPreset('afternoon')">下午 (12:00-17:30)</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchSlotsPreset('evening')">晚間 (18:00-22:00)</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchSlotsPreset('business')">營業常態 (09:00-22:00)</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchSlotsPreset('all')">全選全部</button>
+            <button type="button" class="batch-mini-btn" onclick="selectBatchSlotsPreset('none')">清除時段</button>
+          </div>
+        </div>
+        <div style="font-size: 0.78em; color: var(--ink-light); margin-bottom: 8px;" id="batchSingleDayHint">
+          💡 提示：若只勾選「單一日期」，下方時段會同時顯示目前狀態（🟢 可約 ／ ⬛ 已黑掉）。
+        </div>
+        <div class="batch-chip-grid" id="batchSlotsGrid"></div>
+      </div>
+
+      <div class="batch-action-bar">
+        <button type="button" class="luxury-btn" onclick="applyBatchCheckSlots('avail')" style="background: #ecfdf5; color: #065f46; border: 1.5px solid #10b981; font-weight: 800; padding: 10px 18px; font-size: 0.95em;">
+          🟢 將打勾時段一次開放
+        </button>
+        <button type="button" class="luxury-btn" onclick="applyBatchCheckSlots('booked')" style="background: #1c1917; color: #f4d98c; border: 1.5px solid var(--gold-bright); font-weight: 800; padding: 10px 22px; font-size: 0.98em;">
+          ⬛ 將打勾時段一次黑掉
         </button>
       </div>
     </div>
@@ -1195,6 +1337,9 @@
             <option value="avail">🟢 可預約（開放預約）</option>
             <option value="full">⚪ 已約滿（時段全數黑掉）</option>
           </select>
+          <button type="button" class="luxury-btn" onclick="closeInkModal(); openBatchCheckForDay(activeDay);" style="width: 100%; margin-top: 8px; background: #1c1917; color: #f4d98c; border-color: var(--gold-bright); font-size: 0.85em; font-weight: 800; padding: 7px 10px;">
+            ☑️ 批次勾選此日時段（一次黑掉多個時段）
+          </button>
         </div>
 
         <!-- 選擇預約時段（整點與30分） -->
@@ -1576,10 +1721,13 @@
               </select>
             </div>
 
-            <!-- 3. 拉選式管理時段 (管理專用) -->
+            <!-- 3. 批次勾選此日時段 + 單選快捷 (管理專用) -->
             <div class="admin-only" style="margin: 4px 0 2px 0;" onclick="event.stopPropagation()">
+              <button type="button" onclick="openBatchCheckForDay(${item.day})" style="width: 100%; box-sizing: border-box; padding: 4px 5px; margin-bottom: 4px; font-size: 0.72em; font-weight: 800; color: #f4d98c; background: #1c1917; border: 1px solid var(--gold-bright); border-radius: 5px; cursor: pointer;">
+                ☑️ 勾選多時段
+              </button>
               <select class="luxury-select" style="width: 100%; box-sizing: border-box; padding: 4px 5px; font-size: 0.70em; font-weight: 600; color: #444; background: #faf6ee; border: 1px dashed var(--gold-mid); border-radius: 5px; outline: none;" onchange="onToggleSlotDropdown(${item.day}, this.value); this.selectedIndex = 0;">
-                <option value="">⚡ 控制時段...</option>
+                <option value="">⚡ 單筆控制...</option>
                 ${slotToggleOptionsHtml || '<option disabled>（當日無開放時段可黑掉）</option>'}
               </select>
             </div>
@@ -1646,7 +1794,7 @@
           </div>
 
           <div class="list-controls-bar" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <div>
+            <div class="admin-only">
               <span style="font-size: 0.76em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 2px;">狀態：</span>
               <select class="luxury-select ${item.status}" style="font-size: 0.85em; padding: 6px 8px;" onchange="onDirectStatusChange(${item.day}, this.value)">
                 <option value="avail" ${item.status === 'avail' ? 'selected' : ''}>🟢 可預約</option>
@@ -1661,12 +1809,17 @@
               </select>
             </div>
 
-            <div>
-              <span style="font-size: 0.76em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 2px;">拉選黑掉/恢復：</span>
-              <select class="luxury-select" style="font-size: 0.82em; padding: 6px 8px; background: #faf6ee;" onchange="onToggleSlotDropdown(${item.day}, this.value); this.selectedIndex = 0;">
-                <option value="">⚡ 控制時段...</option>
-                ${slotToggleOptionsHtml || '<option disabled>（無開放時段）</option>'}
-              </select>
+            <div class="admin-only">
+              <span style="font-size: 0.76em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 2px;">批次勾選 / 單筆控制：</span>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <button type="button" class="luxury-btn" style="padding: 6px 10px; font-size: 0.80em; background: #1c1917; color: #f4d98c; border-color: var(--gold-bright);" onclick="openBatchCheckForDay(${item.day})">
+                  ☑️ 勾選多時段
+                </button>
+                <select class="luxury-select" style="font-size: 0.82em; padding: 6px 8px; background: #faf6ee;" onchange="onToggleSlotDropdown(${item.day}, this.value); this.selectedIndex = 0;">
+                  <option value="">⚡ 單筆控制...</option>
+                  ${slotToggleOptionsHtml || '<option disabled>（無開放時段）</option>'}
+                </select>
+              </div>
             </div>
 
             <div style="margin-top: 14px;">
@@ -1939,6 +2092,167 @@ ${note ? `📝 備註需求：${note}\n` : ''}
     function toggleWeeklyBatchVault() {
       const box = document.getElementById('weeklyBatchVault');
       if (box) box.classList.toggle('active');
+    }
+
+    // ===== 批次勾選時段控制台邏輯 =====
+    let selectedBatchDays = new Set();
+    let selectedBatchSlots = new Set();
+
+    function toggleBatchCheckVault(forceOpen) {
+      const box = document.getElementById('batchCheckVault');
+      if (!box) return;
+      if (forceOpen === true) {
+        box.classList.add('active');
+      } else {
+        box.classList.toggle('active');
+      }
+      if (box.classList.contains('active')) {
+        renderBatchCheckGrids();
+      }
+    }
+
+    function openBatchCheckForDay(day) {
+      selectedBatchDays = new Set([day]);
+      selectedBatchSlots = new Set();
+      toggleBatchCheckVault(true);
+      const box = document.getElementById('batchCheckVault');
+      if (box) {
+        box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      showInkToast(`☑️ 已選取 12/${day}，請直接打勾多個時段後按「一次黑掉」`);
+    }
+
+    function onBatchDayToggle(day, checked) {
+      if (checked) selectedBatchDays.add(day);
+      else selectedBatchDays.delete(day);
+      renderBatchCheckGrids();
+    }
+
+    function onBatchSlotToggle(time, checked) {
+      if (checked) selectedBatchSlots.add(time);
+      else selectedBatchSlots.delete(time);
+      renderBatchCheckGrids();
+    }
+
+    function selectBatchDaysPreset(preset) {
+      selectedBatchDays.clear();
+      if (preset === 'all') {
+        schedule.forEach(d => selectedBatchDays.add(d.day));
+      } else if (preset === 'weekdays') {
+        schedule.forEach(d => {
+          if (['一', '二', '三', '四', '五'].includes(d.week)) selectedBatchDays.add(d.day);
+        });
+      } else if (preset === 'weekend') {
+        schedule.forEach(d => {
+          if (['六', '日'].includes(d.week)) selectedBatchDays.add(d.day);
+        });
+      }
+      renderBatchCheckGrids();
+    }
+
+    function selectBatchSlotsPreset(preset) {
+      selectedBatchSlots.clear();
+      ALL_HOURLY_SLOTS.forEach(t => {
+        const hh = parseInt(t.split(':')[0], 10);
+        if (preset === 'all') selectedBatchSlots.add(t);
+        else if (preset === 'morning' && hh >= 9 && hh < 12) selectedBatchSlots.add(t);
+        else if (preset === 'afternoon' && hh >= 12 && hh < 18) selectedBatchSlots.add(t);
+        else if (preset === 'evening' && hh >= 18 && hh <= 22) selectedBatchSlots.add(t);
+        else if (preset === 'business' && hh >= 9 && hh <= 22) selectedBatchSlots.add(t);
+      });
+      renderBatchCheckGrids();
+    }
+
+    function renderBatchCheckGrids() {
+      const daysGrid = document.getElementById('batchDaysGrid');
+      const slotsGrid = document.getElementById('batchSlotsGrid');
+      const daysCountEl = document.getElementById('batchDaysCount');
+      const slotsCountEl = document.getElementById('batchSlotsCount');
+      if (!daysGrid || !slotsGrid) return;
+
+      if (daysCountEl) daysCountEl.innerText = selectedBatchDays.size;
+      if (slotsCountEl) slotsCountEl.innerText = selectedBatchSlots.size;
+
+      daysGrid.innerHTML = schedule.map(item => {
+        const isChecked = selectedBatchDays.has(item.day);
+        return `
+          <label class="batch-check-chip ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="onBatchDayToggle(${item.day}, this.checked)">
+            <span>${item.day}日(週${item.week})</span>
+          </label>
+        `;
+      }).join('');
+
+      const singleDayItem = selectedBatchDays.size === 1
+        ? schedule.find(d => d.day === Array.from(selectedBatchDays)[0])
+        : null;
+
+      const hintEl = document.getElementById('batchSingleDayHint');
+      if (hintEl) {
+        hintEl.innerHTML = singleDayItem
+          ? `📌 目前鎖定 <strong>12/${singleDayItem.day} (週${singleDayItem.week})</strong>：下方圓點顯示該日目前狀態（🟢 可約 ／ ⬛ 已黑掉）。`
+          : `💡 提示：若只勾選「單一日期」，下方時段會同時顯示目前狀態（🟢 可約 ／ ⬛ 已黑掉）。`;
+      }
+
+      slotsGrid.innerHTML = ALL_HOURLY_SLOTS.map(time => {
+        const isChecked = selectedBatchSlots.has(time);
+        let statusDot = '';
+        let bookedCls = '';
+        if (singleDayItem) {
+          const sObj = singleDayItem.slots.find(s => s.time === time);
+          const isAvail = sObj && sObj.status === 'avail';
+          statusDot = isAvail ? '🟢' : '⬛';
+          if (!isAvail) bookedCls = 'slot-booked';
+        }
+        return `
+          <label class="batch-check-chip ${isChecked ? 'checked' : ''} ${bookedCls}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="onBatchSlotToggle('${time}', this.checked)">
+            <span>${statusDot}${time}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function applyBatchCheckSlots(targetStatus) {
+      if (selectedBatchDays.size === 0) {
+        alert('請先在「步驟 1」勾選至少 1 個日期！');
+        return;
+      }
+      if (selectedBatchSlots.size === 0) {
+        alert('請先在「步驟 2」勾選至少 1 個時段！');
+        return;
+      }
+
+      let updatedCount = 0;
+      selectedBatchDays.forEach(day => {
+        const item = schedule.find(d => d.day === day);
+        if (!item) return;
+
+        item.slots.forEach(s => {
+          if (selectedBatchSlots.has(s.time)) {
+            s.status = targetStatus;
+            updatedCount++;
+          }
+        });
+
+        const hasAvail = item.slots.some(s => s.status === 'avail');
+        item.status = hasAvail ? 'avail' : 'full';
+
+        const currentSlotObj = item.slots.find(s => s.time === item.selectedSlot);
+        if (!currentSlotObj || currentSlotObj.status !== 'avail') {
+          const nextAvail = item.slots.find(s => s.status === 'avail');
+          item.selectedSlot = nextAvail ? nextAvail.time : '時段已約滿';
+        }
+      });
+
+      saveSchedule();
+      renderBatchCheckGrids();
+
+      if (targetStatus === 'booked') {
+        showInkToast(`⬛ 已一次黑掉 ${selectedBatchDays.size} 天 × ${selectedBatchSlots.size} 個時段！`);
+      } else {
+        showInkToast(`🟢 已一次開放 ${selectedBatchDays.size} 天 × ${selectedBatchSlots.size} 個時段！`);
+      }
     }
 
     function applyWeeklyRulesToMonth() {
