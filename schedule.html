@@ -1357,9 +1357,32 @@
           <label for="modalServiceSelect" style="font-size: 0.9em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 4px;">
             🎯 選擇預約項目（按摩調理 / 學員約課）：
           </label>
-          <select id="modalServiceSelect" class="luxury-select" style="width: 100%; font-size: 0.95em; padding: 8px;">
+          <select id="modalServiceSelect" class="luxury-select" style="width: 100%; font-size: 0.95em; padding: 8px;" onchange="onModalServiceChange()">
             <!-- 動態由項目庫填充 -->
           </select>
+        </div>
+
+        <!-- 學員約課專屬欄位（選擇「💆約課」時自動顯示） -->
+        <div id="classBookingExtra" style="display: none; background: #fff8e8; border: 1.5px solid var(--gold-bright); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;">
+          <div style="margin-bottom: 10px;">
+            <label for="modalClassHours" style="font-size: 0.88em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 4px;">
+              ⏱️ 選擇約課時數：
+            </label>
+            <select id="modalClassHours" class="luxury-select" style="width: 100%; font-size: 0.92em; padding: 7px 8px; font-weight: 700;">
+              <option value="1 小時">1 小時</option>
+              <option value="1.5 小時">1.5 小時</option>
+              <option value="2 小時" selected>2 小時</option>
+              <option value="2.5 小時">2.5 小時</option>
+              <option value="3 小時">3 小時</option>
+              <option value="其他時數（於備註說明）">其他時數（於備註說明）</option>
+            </select>
+          </div>
+          <div>
+            <label for="modalClassTopic" style="font-size: 0.88em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 4px;">
+              📖 想上課的內容：
+            </label>
+            <input type="text" id="modalClassTopic" placeholder="例如：考照術科練習、經絡手法指導、肩頸調理實作" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid var(--gold-mid); border-radius: 6px; font-size: 0.92em;">
+          </div>
         </div>
 
         <div class="form-group" style="margin-bottom: 12px;">
@@ -1415,7 +1438,7 @@
       '💆 深度全身按摩 (90分鐘)',
       '💆 肩頸背部放鬆 (45分鐘)',
       '💆 腿部循環氣血調理 (60分鐘)',
-      '🎓 學員約課（預約上課時段）',
+      '💆約課',
       '💬 其他客製調理需求'
     ];
 
@@ -1553,12 +1576,14 @@
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
+            const oldIdx = parsed.indexOf('🎓 學員約課（預約上課時段）');
+            if (oldIdx !== -1) parsed[oldIdx] = '💆約課';
             if (!parsed.some(s => String(s).includes('約課'))) {
               const otherIdx = parsed.findIndex(s => String(s).includes('其他'));
               if (otherIdx !== -1) {
-                parsed.splice(otherIdx, 0, '🎓 學員約課（預約上課時段）');
+                parsed.splice(otherIdx, 0, '💆約課');
               } else {
-                parsed.push('🎓 學員約課（預約上課時段）');
+                parsed.push('💆約課');
               }
             }
             return parsed;
@@ -1883,7 +1908,16 @@
         `<option value="${s}" ${item.service === s ? 'selected' : ''}>${s}</option>`
       ).join('');
 
+      onModalServiceChange();
       document.getElementById('inkModal').classList.add('open');
+    }
+
+    function onModalServiceChange() {
+      const srvSel = document.getElementById('modalServiceSelect');
+      const extraBox = document.getElementById('classBookingExtra');
+      if (!srvSel || !extraBox) return;
+      const isClassBooking = String(srvSel.value || '').includes('約課');
+      extraBox.style.display = isClassBooking ? 'block' : 'none';
     }
 
     function onModalSlotSelectChange(val) {
@@ -1963,13 +1997,22 @@
       const slotSel = document.getElementById('modalSlotSelect');
       const slot = (slotSel ? slotSel.value : '') || item.selectedSlot || '洽詢預約';
       const service = document.getElementById('modalServiceSelect').value;
+      const isClassBooking = String(service || '').includes('約課');
+      const classHoursEl = document.getElementById('modalClassHours');
+      const classTopicEl = document.getElementById('modalClassTopic');
+      const classHours = classHoursEl ? classHoursEl.value : '';
+      const classTopic = classTopicEl ? classTopicEl.value.trim() : '';
       const note = document.getElementById('mNote').value.trim();
+
+      const classExtraLines = isClassBooking
+        ? `\n⏱️ 約課時數：${classHours}\n📖 想上課的內容：${classTopic || '（尚未填寫，現場討論）'}`
+        : '';
 
       return `晴天老師您好！我想跟您預約時間：
 
 🗓️ 預約日期：2026年 12月 ${item.day}日 (週${item.week})
 ⏰ 預約時段：${slot}
-🎯 預約項目：${service}
+🎯 預約項目：${service}${classExtraLines}
 👤 預約稱呼：${name}
 ${note ? `📝 備註需求：${note}\n` : ''}
 請問這個時段方便預約嗎？謝謝晴天老師！☀️` + "\n" + `（晴天老師 LINE 官方帳號：@221tnncp）`;
