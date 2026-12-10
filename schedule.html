@@ -1355,7 +1355,7 @@
         <!-- 選擇預約項目 -->
         <div class="form-group" style="margin-bottom: 12px;">
           <label for="modalServiceSelect" style="font-size: 0.9em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 4px;">
-            💆 選擇預約項目：
+            🎯 選擇預約項目（按摩調理 / 學員約課）：
           </label>
           <select id="modalServiceSelect" class="luxury-select" style="width: 100%; font-size: 0.95em; padding: 8px;">
             <!-- 動態由項目庫填充 -->
@@ -1415,6 +1415,7 @@
       '💆 深度全身按摩 (90分鐘)',
       '💆 肩頸背部放鬆 (45分鐘)',
       '💆 腿部循環氣血調理 (60分鐘)',
+      '🎓 學員約課（預約上課時段）',
       '💬 其他客製調理需求'
     ];
 
@@ -1549,7 +1550,20 @@
     function loadServices() {
       const saved = localStorage.getItem(LOCAL_SERVICES_KEY);
       if (saved) {
-        try { return JSON.parse(saved); } catch(e){}
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            if (!parsed.some(s => String(s).includes('約課'))) {
+              const otherIdx = parsed.findIndex(s => String(s).includes('其他'));
+              if (otherIdx !== -1) {
+                parsed.splice(otherIdx, 0, '🎓 學員約課（預約上課時段）');
+              } else {
+                parsed.push('🎓 學員約課（預約上課時段）');
+              }
+            }
+            return parsed;
+          }
+        } catch(e){}
       }
       return [...DEFAULT_SERVICES];
     }
