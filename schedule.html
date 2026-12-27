@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>☀️ 晴天老師 預約行程表</title>
-  <meta name="description" content="晴天老師 2026 年 12 月 專業經絡調理與按摩預約行程表，隨時查看空檔，一鍵快速預約。">
+  <meta name="description" content="晴天老師專業經絡調理與按摩預約行程表，隨時查看目前開放預約時段，一鍵快速預約。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
@@ -1020,9 +1020,119 @@
       color: #ffffff !important;
       border-color: var(--gold-bright) !important;
     }
+    .month-switcher-bar {
+      background: var(--paper-card);
+      border: 2px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px var(--gold-shadow);
+    }
+    .month-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .month-nav-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+      min-width: 200px;
+    }
+    .month-select {
+      padding: 7px 14px;
+      font-size: 1.02em;
+      font-weight: 900;
+      font-family: inherit;
+      color: var(--ink-black);
+      background: #fffcf5;
+      border: 2px solid var(--gold-mid);
+      border-radius: 10px;
+      cursor: pointer;
+      outline: none;
+    }
+    .month-select:focus {
+      border-color: var(--gold-dark);
+    }
+    .month-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(180, 150, 90, 0.35);
+      justify-content: center;
+    }
+    .month-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--paper-border);
+      background: #f8f3e8;
+      color: var(--ink-mid);
+      font-size: 0.82em;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .month-pill:hover {
+      border-color: var(--gold-mid);
+      color: var(--ink-black);
+      background: #fff8e8;
+    }
+    .month-pill.active {
+      background: var(--gold-dark);
+      color: #ffffff;
+      border-color: var(--gold-bright);
+      box-shadow: 0 2px 6px var(--gold-shadow);
+    }
+    .month-rule-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fff8e8;
+      border: 1px solid rgba(171, 130, 37, 0.35);
+      color: var(--ink-deep);
+      font-size: 0.84em;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    /* ===== 台灣國定假日紅字標示（公開國定假日資訊） ===== */
+    .grid-block.is-tw-holiday {
+      border-color: rgba(198, 40, 40, 0.55) !important;
+    }
+    .grid-block.is-tw-holiday .day-num,
+    .grid-block.is-tw-holiday .day-week,
+    .list-card.is-tw-holiday .c-num,
+    .list-card.is-tw-holiday .c-week,
+    .list-card.is-tw-holiday .list-day-title,
+    .holiday-red-text {
+      color: #c62828 !important;
+    }
+    .tw-holiday-tag {
+      display: inline-block;
+      color: #c62828;
+      background: #fff1f2;
+      border: 1px solid rgba(198, 40, 40, 0.35);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.72em;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 5px;
+      letter-spacing: 0.2px;
+    }
+    .list-card.is-tw-holiday {
+      border-left: 4px solid #c62828;
+    }
   </style>
 </head>
-<body>
+<body class="mode-guest">
 
   <!-- 細膩豪華橫額 -->
   <header>
@@ -1058,7 +1168,7 @@
 
           <div>
             <h1>☀️ 晴天老師 預約行程表</h1>
-            <p class="subtitle">專業經絡調理 • 2026 年 12 月 可預約時段一覽</p>
+            <p class="subtitle" id="monthSubtitle">專業經絡調理 • 2027 年 1 月 可預約時段一覽</p>
           </div>
         </div>
       </div>
@@ -1147,8 +1257,8 @@
           <input type="text" id="weekRule4" value="早上 09:00 - 下午 16:00 前" style="width: 100%; box-sizing: border-box; padding: 6px; font-size: 0.82em; font-weight: 700; border: 1.5px solid var(--gold-mid); border-radius: 6px;">
         </div>
         <div style="background: #f8f3e8; padding: 10px; border-radius: 8px; border: 1px solid var(--paper-border);">
-          <div style="font-weight: 800; color: var(--stone-text); margin-bottom: 4px;">週五 (Fri)</div>
-          <input type="text" id="weekRule5" value="進修研習" style="width: 100%; box-sizing: border-box; padding: 6px; font-size: 0.82em; font-weight: 700; border: 1.5px solid var(--gold-mid); border-radius: 6px;">
+          <div style="font-weight: 800; color: var(--jade-text); margin-bottom: 4px;" id="weekRule5Label">週五 (Fri)</div>
+          <input type="text" id="weekRule5" value="" style="width: 100%; box-sizing: border-box; padding: 6px; font-size: 0.82em; font-weight: 700; border: 1.5px solid var(--gold-mid); border-radius: 6px;">
         </div>
         <div style="background: #f8f3e8; padding: 10px; border-radius: 8px; border: 1px solid var(--paper-border);">
           <div style="font-weight: 800; color: var(--amber-text); margin-bottom: 4px;">週六 (Sat)</div>
@@ -1161,8 +1271,8 @@
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
-        <button class="luxury-btn" onclick="applyWeeklyRulesToMonth()" style="background: var(--gold-dark); color: #fff; font-weight: 800; padding: 10px 20px; font-size: 0.95em;">
-          ⚡ 一鍵套用這份每週規律至 12 月整月
+        <button class="luxury-btn" id="applyWeeklyBtn" onclick="applyWeeklyRulesToMonth()" style="background: var(--gold-dark); color: #fff; font-weight: 800; padding: 10px 20px; font-size: 0.95em;">
+          ⚡ 一鍵套用這份每週規律至 1 月整月
         </button>
       </div>
     </div>
@@ -1181,7 +1291,7 @@
         <div class="batch-section-title">
           <span>📅 步驟 1：勾選要調整的日期（已選 <span id="batchDaysCount" style="color: #991b1b;">0</span> 天）</span>
           <div class="batch-quick-row" style="margin-bottom: 0;">
-            <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('all')">全選 31 天</button>
+            <button type="button" class="batch-mini-btn" id="batchSelectAllBtn" onclick="selectBatchDaysPreset('all')">全選 31 天</button>
             <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('weekdays')">只選平日 (一~五)</button>
             <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('weekend')">只選週末 (六日)</button>
             <button type="button" class="batch-mini-btn" onclick="selectBatchDaysPreset('none')">清除日期</button>
@@ -1216,6 +1326,20 @@
           ⬛ 將打勾時段一次黑掉
         </button>
       </div>
+    </div>
+
+    <!-- 月份切換列（權限分離：民眾僅見開放月份；老闆可預排全年） -->
+    <div class="month-switcher-bar" id="monthSwitcherBar" aria-label="預約月份切換">
+      <div class="month-nav-row">
+        <button type="button" class="luxury-btn" id="btnPrevMonth" onclick="stepMonth(-1)">◀ 上個月</button>
+        <div class="month-nav-center">
+          <label for="monthSelect" style="font-size: 0.88em; font-weight: 800; color: var(--gold-dark); white-space: nowrap;">📅 切換月份：</label>
+          <select id="monthSelect" class="month-select" onchange="switchMonth(this.value)" aria-label="選擇預約年份與月份"></select>
+        </div>
+        <button type="button" class="luxury-btn" id="btnNextMonth" onclick="stepMonth(1)">下個月 ▶</button>
+      </div>
+      <div class="month-pill-strip" id="monthPillStrip" role="tablist" aria-label="開放月份快選"></div>
+      <div class="month-rule-banner" id="monthRuleBanner"></div>
     </div>
 
     <!-- 檢視切換列 -->
@@ -1275,8 +1399,8 @@
       </div>
       <div class="stat-card full">
         <div>
-          <div style="font-size: 0.9em; font-weight: 800; color: var(--stone-text);">⚪ 已約滿／進修研習</div>
-          <div style="font-size: 0.78em; color: var(--ink-light); margin-top: 2px;">時段全數黑掉或排課研習</div>
+          <div style="font-size: 0.9em; font-weight: 800; color: var(--stone-text);">⚪ 已約滿</div>
+          <div style="font-size: 0.78em; color: var(--ink-light); margin-top: 2px;">當日時段皆已預約額滿</div>
         </div>
         <div class="stat-num" id="statFull">8</div>
       </div>
@@ -1305,8 +1429,8 @@
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <div style="font-size: 0.85em; color: var(--gold-dark); font-weight: 800;" id="mSubHead">2026 年 12 月</div>
-          <h3 id="mTitle">12月 9日 (週三)</h3>
+          <div style="font-size: 0.85em; color: var(--gold-dark); font-weight: 800;" id="mSubHead">2027 年 1 月</div>
+          <h3 id="mTitle">1月 5日 (週二)</h3>
         </div>
         <button class="close-btn" onclick="closeInkModal()">✕</button>
       </div>
@@ -1471,8 +1595,142 @@
       '24:00'
     ];
 
+    // ===== 多月份排程引擎（權限分離：老闆可切換 2026/12＋2027全年12個月；民眾最多可見 2 個對外開放月份） =====
+    const WEEK_CHARS = ['日', '一', '二', '三', '四', '五', '六'];
+    const AVAILABLE_MONTHS = [
+      { key: '2026-12', year: 2026, month: 12, label: '2026 年 12 月', pill: '2026/12' },
+      ...Array.from({ length: 12 }, (_, idx) => {
+        const m = idx + 1;
+        const mm = String(m).padStart(2, '0');
+        return { key: `2027-${mm}`, year: 2027, month: m, label: `2027 年 ${m} 月`, pill: `2027/${m}月` };
+      })
+    ];
+    const DEFAULT_MONTH_KEY = '2027-01';
+    const MAX_PUBLIC_OPEN_MONTHS = 2;
+    // 預設對外開放兩個月：當月 2026/12 ＋ 次月 2027/01（2027/02 含農曆春節尚未確認休假，僅老闆預排可見）
+    const DEFAULT_PUBLIC_OPEN_MONTHS = ['2026-12', '2027-01'];
+    const LOCAL_PUBLIC_MONTHS_KEY = 'sunny_wuxia_public_open_months_v1';
+
+    // 僅元旦當天（2027/01/01 週五）黑掉不排程；1/2（六）、1/3（日）及 12 月底皆維持常規週排程
+    const NEW_YEAR_BLACKOUTS = {
+      '2027-01': [1]
+    };
+
+    // 行政院人事行政總處核定「116年（西元2027年）政府行政機關辦公日曆表」台灣國定假日及補假日（含 2026/12/25 行憲紀念日）
+    // 屬公開國定假日資訊：日曆以紅字顯示（民眾檢視顯示於開放月份；老闆檢視全年 12 個月皆顯示）
+    const TW_NATIONAL_HOLIDAYS = {
+      '2026-12-25': '行憲紀念日',
+      '2027-01-01': '元旦（開國紀念日）',
+      '2027-02-04': '除夕前一日',
+      '2027-02-05': '農曆除夕',
+      '2027-02-06': '春節初一',
+      '2027-02-07': '春節初二',
+      '2027-02-08': '春節初三',
+      '2027-02-09': '春節補假',
+      '2027-02-10': '春節補假',
+      '2027-02-28': '和平紀念日',
+      '2027-03-01': '和平紀念日補假',
+      '2027-04-04': '兒童節',
+      '2027-04-05': '清明節',
+      '2027-04-06': '兒童節補假',
+      '2027-04-30': '勞動節補假',
+      '2027-05-01': '勞動節',
+      '2027-06-09': '端午節',
+      '2027-09-15': '中秋節',
+      '2027-09-28': '教師節',
+      '2027-10-10': '國慶日',
+      '2027-10-11': '國慶日補假',
+      '2027-10-25': '臺灣光復節',
+      '2027-12-24': '行憲紀念日補假',
+      '2027-12-25': '行憲紀念日',
+      '2027-12-31': '117年元旦補假'
+    };
+
+    function getTaiwanHoliday(year, month, day) {
+      const mm = String(month).padStart(2, '0');
+      const dd = String(day).padStart(2, '0');
+      return TW_NATIONAL_HOLIDAYS[`${year}-${mm}-${dd}`] || '';
+    }
+
+    function getMonthKey(year, month) {
+      return `${year}-${String(month).padStart(2, '0')}`;
+    }
+
+    function getMonthMeta(year, month) {
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const offset = new Date(year, month - 1, 1).getDay(); // 0=日..6=六
+      const key = getMonthKey(year, month);
+      return {
+        key,
+        year,
+        month,
+        daysInMonth,
+        offset,
+        label: `${year} 年 ${month} 月`
+      };
+    }
+
+    function getScheduleStorageKey(year, month) {
+      return `sunny_wuxia_schedule_v40_${year}_${String(month).padStart(2, '0')}_pin772`;
+    }
+
+    function getPublicOpenMonthKeys() {
+      try {
+        const saved = localStorage.getItem(LOCAL_PUBLIC_MONTHS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            const valid = parsed.filter(k => AVAILABLE_MONTHS.some(m => m.key === k)).slice(0, MAX_PUBLIC_OPEN_MONTHS);
+            if (valid.length > 0) return valid;
+          }
+        }
+      } catch (e) {}
+      return [...DEFAULT_PUBLIC_OPEN_MONTHS];
+    }
+
+    function savePublicOpenMonthKeys(keys) {
+      const valid = Array.from(new Set(keys))
+        .filter(k => AVAILABLE_MONTHS.some(m => m.key === k))
+        .slice(0, MAX_PUBLIC_OPEN_MONTHS);
+      if (valid.length === 0) return false;
+      localStorage.setItem(LOCAL_PUBLIC_MONTHS_KEY, JSON.stringify(valid));
+      return true;
+    }
+
+    function getVisibleMonthsForMode(mode = appMode) {
+      if (mode === 'admin') {
+        return AVAILABLE_MONTHS;
+      }
+      const openKeys = getPublicOpenMonthKeys();
+      return AVAILABLE_MONTHS.filter(m => openKeys.includes(m.key)).slice(0, MAX_PUBLIC_OPEN_MONTHS);
+    }
+
+    function toggleCurrentMonthPublicOpen() {
+      if (appMode !== 'admin') return;
+      const curKey = getMonthKey(activeYear, activeMonth);
+      let openKeys = getPublicOpenMonthKeys();
+      if (openKeys.includes(curKey)) {
+        if (openKeys.length <= 1) {
+          alert('至少需保留 1 個對外開放月份供民眾預約！');
+          return;
+        }
+        openKeys = openKeys.filter(k => k !== curKey);
+        savePublicOpenMonthKeys(openKeys);
+        showInkToast(`🔒 已將 ${activeYear}年${activeMonth}月 設為「僅老闆預排（民眾不可見）」`);
+      } else {
+        if (openKeys.length >= MAX_PUBLIC_OPEN_MONTHS) {
+          alert(`民眾最多同時開放 ${MAX_PUBLIC_OPEN_MONTHS} 個月份（目前開放：${openKeys.join('、')}）。請先關閉其中一個月份，再開放 ${curKey}。`);
+          return;
+        }
+        openKeys.push(curKey);
+        savePublicOpenMonthKeys(openKeys);
+        showInkToast(`🌐 已將 ${activeYear}年${activeMonth}月 設為「對外開放（民眾可見）」！`);
+      }
+      rebuildMonthSwitcher();
+    }
+
     // 每週時段產生器（全時段 100% 晴天老師手動自主控制黑掉或正常）
-    function getWeekDefaultSlots(week) {
+    function getWeekDefaultSlots(week, year = activeYear, month = activeMonth) {
       return ALL_HOURLY_SLOTS.map(t => {
         const hour = parseInt(t.split(':')[0], 10);
         const min = parseInt(t.split(':')[1], 10);
@@ -1482,9 +1740,16 @@
         if (week === '一') {
           return { time: t, status: 'booked', reason: '已約滿' };
         }
-        // 週五：預設黑掉（進修研習），晴天老師可隨時隨地手動設為正常開放！
+        // 週五：2026 年 12 月因英業達駐點＋夜間進修全天黑掉；2027 年起英業達結束，比照週二／週四開放白天 09:00-15:30、16:00 後不開放
         if (week === '五') {
-          return { time: t, status: 'booked', reason: '進修研習' };
+          if (year === 2026 && month === 12) {
+            return { time: t, status: 'booked', reason: '進修研習' };
+          }
+          if (totalMin >= 540 && totalMin < 960) {
+            return { time: t, status: 'avail', reason: '' };
+          } else {
+            return { time: t, status: 'booked', reason: '四點後不開放' };
+          }
         }
         // 週二、週四：早上 09:00 到 15:30 預設正常開放，16:00 後預設黑掉，老師可隨時切換
         if (week === '二' || week === '四') {
@@ -1494,7 +1759,7 @@
             return { time: t, status: 'booked', reason: '四點後不開放' };
           }
         }
-        // 週三：全天時段 (09:00 - 24:00) 預設正常開放，老師自由控制黑掉或正常！
+        // 週三：全天時段預設正常開放，老師自由控制黑掉或正常！
         if (week === '三') {
           return { time: t, status: 'avail', reason: '' };
         }
@@ -1519,21 +1784,43 @@
       });
     }
 
-    // 產生 2026 年 12 月 31 天純拉選式排程
-    function generateInitialSchedule() {
-      const weeks = ['二', '三', '四', '五', '六', '日', '一'];
+    // 產生指定年月之完整天數純拉選式排程（私人備註僅供老闆模式顯示，民眾畫面一律只顯示「已約滿」）
+    function generateInitialSchedule(year, month) {
+      const meta = getMonthMeta(year, month);
+      const blackoutDays = NEW_YEAR_BLACKOUTS[meta.key] || [];
       const result = [];
-      for (let day = 1; day <= 31; day++) {
-        const week = weeks[(day - 1) % 7];
-        const slots = getWeekDefaultSlots(week);
+      for (let day = 1; day <= meta.daysInMonth; day++) {
+        const week = WEEK_CHARS[(meta.offset + day - 1) % 7];
+        const isBlackout = blackoutDays.includes(day);
+        const slots = isBlackout
+          ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }))
+          : getWeekDefaultSlots(week, year, month);
         const hasAvail = slots.some(s => s.status === 'avail');
         const firstAvail = slots.find(s => s.status === 'avail');
-        
+
+        let privateNote = '';
+        if (isBlackout) {
+          privateNote = '元旦當天不排程';
+        } else if (week === '五') {
+          privateNote = (year === 2026 && month === 12)
+            ? '英業達駐點＋夜間進修'
+            : '無英業達・09:00-15:30可約 / 16:00後進修';
+        } else if (week === '一') {
+          privateNote = '週一固定不開放';
+        } else if (week === '二' || week === '四') {
+          privateNote = '16:00後夜間進修';
+        } else if (week === '六') {
+          privateNote = '日間進修・19:00後開放';
+        } else if (week === '日') {
+          privateNote = '上午進修・14:00後開放';
+        }
+
         result.push({
           day: day,
           week: week,
           status: hasAvail ? 'avail' : 'full',
           selectedSlot: firstAvail ? firstAvail.time : '已約滿',
+          privateNote: privateNote,
           slots: slots,
           service: '💆 專業經絡調理 (60分鐘)',
           note: ''
@@ -1542,32 +1829,209 @@
       return result;
     }
 
-    const LOCAL_SCHEDULE_KEY = 'sunny_wuxia_schedule_v39_full24h_pin772';
+    function resolveInitialMonth(mode = 'guest') {
+      const visible = getVisibleMonthsForMode(mode);
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const q = (params.get('month') || '').trim();
+        const found = visible.find(m => m.key === q);
+        if (found) return found;
+      } catch (e) {}
+      return visible.find(m => m.key === DEFAULT_MONTH_KEY) || visible[visible.length - 1] || AVAILABLE_MONTHS[1];
+    }
+
     const LOCAL_SERVICES_KEY = 'sunny_wuxia_services_v6';
 
-    let schedule = loadSchedule();
+    const initialAuthMode = (function() {
+      try { return sessionStorage.getItem('sunny_admin_auth') === '1' ? 'admin' : 'guest'; } catch (e) { return 'guest'; }
+    })();
+    const initialMonthObj = resolveInitialMonth(initialAuthMode);
+    let activeYear = initialMonthObj.year;
+    let activeMonth = initialMonthObj.month;
+    let schedule = loadSchedule(activeYear, activeMonth);
     let services = loadServices();
     let currentFilter = 'all'; // 'all', 'avail', 'full'
     let currentView = 'cal';
     let activeDay = 1;
 
-    function loadSchedule() {
-      const saved = localStorage.getItem(LOCAL_SCHEDULE_KEY);
+    function loadSchedule(year = activeYear, month = activeMonth) {
+      const meta = getMonthMeta(year, month);
+      const key = getScheduleStorageKey(year, month);
+      const saved = localStorage.getItem(key);
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length === 31 && parsed[0].slots) {
+          if (Array.isArray(parsed) && parsed.length === meta.daysInMonth && parsed[0].slots) {
             return parsed;
           }
         } catch(e){}
       }
-      return generateInitialSchedule();
+      return generateInitialSchedule(year, month);
     }
 
     function saveSchedule() {
-      localStorage.setItem(LOCAL_SCHEDULE_KEY, JSON.stringify(schedule));
+      localStorage.setItem(getScheduleStorageKey(activeYear, activeMonth), JSON.stringify(schedule));
       render();
       updateCounts();
+    }
+
+    function rebuildMonthSwitcher() {
+      const visible = getVisibleMonthsForMode(appMode);
+      const openKeys = getPublicOpenMonthKeys();
+      const curKey = getMonthKey(activeYear, activeMonth);
+
+      // 若目前檢視的月份不在當前權限允許範圍內（例如退出老闆模式或民眾改網址參數），強制導回允許的開放月份
+      if (!visible.some(m => m.key === curKey)) {
+        const fallback = visible.find(m => m.key === DEFAULT_MONTH_KEY) || visible[visible.length - 1];
+        if (fallback) {
+          activeYear = fallback.year;
+          activeMonth = fallback.month;
+          schedule = loadSchedule(activeYear, activeMonth);
+          activeDay = 1;
+          if (typeof selectedBatchDays !== 'undefined') selectedBatchDays.clear();
+        }
+      }
+
+      // 若民眾在網址列自行輸入未開放月份（如 ?month=2027-05），強制洗回合法開放月份，避免網址殘留或洩漏
+      try {
+        const url = new URL(window.location.href);
+        const qMonth = (url.searchParams.get('month') || '').trim();
+        if (qMonth && !visible.some(m => m.key === qMonth)) {
+          url.searchParams.set('month', getMonthKey(activeYear, activeMonth));
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (e) {}
+
+      const sel = document.getElementById('monthSelect');
+      const strip = document.getElementById('monthPillStrip');
+      if (sel) {
+        sel.innerHTML = visible.map(m => {
+          const suffix = appMode === 'admin'
+            ? (openKeys.includes(m.key) ? '（對外開放）' : '（僅老闆預排）')
+            : '';
+          return `<option value="${m.key}">${m.label}${suffix}</option>`;
+        }).join('');
+      }
+      if (strip) {
+        strip.innerHTML = visible.map(m => {
+          const badge = appMode === 'admin'
+            ? (openKeys.includes(m.key) ? '🌐 ' : '🔒 ')
+            : '';
+          return `<button type="button" class="month-pill" data-month="${m.key}" onclick="switchMonth('${m.key}')">${badge}${m.pill}</button>`;
+        }).join('');
+      }
+      syncMonthChrome();
+    }
+
+    function initMonthSwitcher() {
+      rebuildMonthSwitcher();
+    }
+
+    function syncMonthChrome() {
+      const visible = getVisibleMonthsForMode(appMode);
+      const openKeys = getPublicOpenMonthKeys();
+      const meta = getMonthMeta(activeYear, activeMonth);
+      const idx = visible.findIndex(m => m.key === meta.key);
+
+      document.title = `☀️ 晴天老師 ${meta.label} 預約行程表`;
+      const subEl = document.getElementById('monthSubtitle');
+      if (subEl) subEl.innerText = `專業經絡調理 • ${meta.label} 可預約時段一覽`;
+
+      const sel = document.getElementById('monthSelect');
+      if (sel) sel.value = meta.key;
+
+      document.querySelectorAll('.month-pill').forEach(btn => {
+        const isAct = btn.dataset.month === meta.key;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      const prevBtn = document.getElementById('btnPrevMonth');
+      const nextBtn = document.getElementById('btnNextMonth');
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx === -1 || idx >= visible.length - 1;
+
+      const tabAll = document.getElementById('tabAll');
+      if (tabAll) tabAll.innerText = `全月曆 (${meta.daysInMonth}天)`;
+
+      const batchAllBtn = document.getElementById('batchSelectAllBtn');
+      if (batchAllBtn) batchAllBtn.innerText = `全選 ${meta.daysInMonth} 天`;
+
+      const applyBtn = document.getElementById('applyWeeklyBtn');
+      if (applyBtn) applyBtn.innerText = `⚡ 一鍵套用這份每週規律至 ${activeMonth} 月整月`;
+
+      const weekRule5 = document.getElementById('weekRule5');
+      const weekRule5Label = document.getElementById('weekRule5Label');
+      if (weekRule5) {
+        if (appMode !== 'admin') {
+          weekRule5.value = '';
+        } else if (activeYear === 2026 && activeMonth === 12) {
+          weekRule5.value = '英業達駐點＋進修研習（全天黑掉）';
+          if (weekRule5Label) weekRule5Label.style.color = 'var(--stone-text)';
+        } else {
+          weekRule5.value = '早上 09:00 - 下午 16:00 前（無英業達・16:00後進修）';
+          if (weekRule5Label) weekRule5Label.style.color = 'var(--jade-text)';
+        }
+      }
+
+      const banner = document.getElementById('monthRuleBanner');
+      if (banner) {
+        if (appMode === 'admin') {
+          let adminDetailHtml = '';
+          if (meta.key === '2027-01') {
+            adminDetailHtml = '🔐 <strong>老闆檢視｜2027 年 1 月排程細節</strong>：僅元旦當天（1/1）不排程；1/2 起依常規週排程開放。週五已結束英業達駐點，開放 <strong>09:00–15:30</strong>（16:00 後夜間進修不開放）。';
+          } else if (meta.key === '2026-12') {
+            adminDetailHtml = '🔐 <strong>老闆檢視｜2026 年 12 月排程細節</strong>：依 12 月常規週排程；12 月週五因英業達駐點＋夜間進修全天黑掉。';
+          } else {
+            adminDetailHtml = `🔐 <strong>老闆檢視｜${meta.label} 預排細節</strong>：週一全天不開放｜週二、四、五 09:00–15:30（週五已無英業達、16:00 後夜間進修）｜週三全天｜週六 19:00 後｜週日 14:00 後。`;
+          }
+          const isOpen = openKeys.includes(meta.key);
+          const statusTag = isOpen
+            ? `<span style="color: var(--jade-text); font-weight: 900;">🌐 目前對外開放（民眾可見，開放上限 ${MAX_PUBLIC_OPEN_MONTHS} 個月）</span>`
+            : `<span style="color: #991b1b; font-weight: 900;">🔒 僅老闆預排可見（民眾看不到）</span>`;
+          const toggleText = isOpen ? '改為僅老闆可見' : '設為對外開放';
+          banner.innerHTML = `${adminDetailHtml}<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(171,130,37,0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">${statusTag}<button type="button" class="batch-mini-btn" onclick="toggleCurrentMonthPublicOpen()" style="background: #1c1917; color: #f4d98c; border-color: var(--gold-bright);">${toggleText}</button></div>`;
+        } else {
+          // 民眾畫面絕對不顯示任何私人行程、客戶名稱、地點或原因
+          banner.innerHTML = `🗓️ 目前對外開放預約月份：<strong>${visible.map(m => m.label).join('、')}</strong>（最多開放 ${MAX_PUBLIC_OPEN_MONTHS} 個月；標示「已約滿」之日期或時段恕無法選取）`;
+        }
+      }
+    }
+
+    function switchMonth(monthKey) {
+      const visible = getVisibleMonthsForMode(appMode);
+      const found = visible.find(m => m.key === monthKey);
+      if (!found) {
+        showInkToast(`🔒 該月份尚未對外開放預約`);
+        return;
+      }
+      activeYear = found.year;
+      activeMonth = found.month;
+      schedule = loadSchedule(activeYear, activeMonth);
+      activeDay = 1;
+      selectedBatchDays.clear();
+      syncMonthChrome();
+      render();
+      updateCounts();
+      const batchBox = document.getElementById('batchCheckVault');
+      if (batchBox && batchBox.classList.contains('active')) {
+        renderBatchCheckGrids();
+      }
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('month', found.key);
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+    }
+
+    function stepMonth(delta) {
+      const visible = getVisibleMonthsForMode(appMode);
+      const curKey = getMonthKey(activeYear, activeMonth);
+      const idx = visible.findIndex(m => m.key === curKey);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < visible.length) {
+        switchMonth(visible[nextIdx].key);
+      }
     }
 
     function loadServices() {
@@ -1635,9 +2099,9 @@
 
       slot.status = targetStatus;
       if (targetStatus === 'booked') {
-        showInkToast(`⬛ 已將 12/${day} ${slotTime} 黑掉（不開/客滿）`);
+        showInkToast(`⬛ 已將 ${activeMonth}/${day} ${slotTime} 黑掉（不開/客滿）`);
       } else {
-        showInkToast(`🟢 已將 12/${day} ${slotTime} 設為開放（正常可選）！`);
+        showInkToast(`🟢 已將 ${activeMonth}/${day} ${slotTime} 設為開放（正常可選）！`);
       }
 
       // 自動依據剩餘時段更新當日主狀態
@@ -1648,7 +2112,7 @@
       const currentSlotObj = item.slots.find(s => s.time === item.selectedSlot);
       if (!currentSlotObj || currentSlotObj.status !== 'avail') {
         const nextAvail = item.slots.find(s => s.status === 'avail');
-        item.selectedSlot = nextAvail ? nextAvail.time : '時段已約滿';
+        item.selectedSlot = nextAvail ? nextAvail.time : '已約滿';
       }
 
       saveSchedule();
@@ -1665,8 +2129,8 @@
         item.slots.forEach(s => {
           s.status = 'booked';
         });
-        item.selectedSlot = '時段已約滿';
-        showInkToast(`⚪ 已將 12/${day} 全時段黑掉（不可選）`);
+        item.selectedSlot = '已約滿';
+        showInkToast(`⚪ 已將 ${activeMonth}/${day} 全時段黑掉（不可選）`);
       } else if (newStatus === 'avail') {
         // 全部時段一鍵設為正常開放
         item.slots.forEach(s => {
@@ -1674,7 +2138,7 @@
         });
         const firstAvail = item.slots.find(s => s.status === 'avail');
         item.selectedSlot = firstAvail ? firstAvail.time : '09:00';
-        showInkToast(`🟢 已將 12/${day} 全時段恢復正常開放！`);
+        showInkToast(`🟢 已將 ${activeMonth}/${day} 全時段恢復正常開放！`);
       }
 
       saveSchedule();
@@ -1685,8 +2149,8 @@
       const item = schedule.find(d => d.day === day);
       if (!item) return;
       item.selectedSlot = newSlotTime;
-      localStorage.setItem(LOCAL_SCHEDULE_KEY, JSON.stringify(schedule));
-      showInkToast(`⏰ 12/${day} 已選取時段：${newSlotTime}`);
+      localStorage.setItem(getScheduleStorageKey(activeYear, activeMonth), JSON.stringify(schedule));
+      showInkToast(`⏰ ${activeMonth}/${day} 已選取時段：${newSlotTime}`);
     }
 
     function renderCal() {
@@ -1694,56 +2158,71 @@
       if (!container) return;
       container.innerHTML = '';
 
-      const offset = 2; // 2026-12-01 是週二
+      const meta = getMonthMeta(activeYear, activeMonth);
+      const offset = meta.offset;
       for (let i = 0; i < offset; i++) {
         const blank = document.createElement('div');
         blank.className = 'grid-block empty';
         container.appendChild(blank);
       }
 
+      const isAdmin = appMode === 'admin';
+
       schedule.forEach(item => {
         let visible = true;
         if (currentFilter === 'avail' && item.status !== 'avail') visible = false;
         if (currentFilter === 'full' && item.status !== 'full') visible = false;
 
+        const holidayName = getTaiwanHoliday(activeYear, activeMonth, item.day);
         const cell = document.createElement('div');
-        cell.className = `grid-block ${item.status}`;
+        cell.className = `grid-block ${item.status}${holidayName ? ' is-tw-holiday' : ''}`;
         if (!visible) cell.style.opacity = '0.15';
 
-        // 1. 生成可預約時段下拉選單 (整點與30分)
+        // 1. 生成可預約時段下拉選單（民眾僅顯示「已約滿」，絕不顯示私人行程原因；老闆模式才顯示原因）
         const slotOptionsHtml = item.slots.map(s => {
           const isSelected = item.selectedSlot === s.time;
           if (s.status === 'avail') {
             return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
-          } else if (s.status === 'booked') {
-            return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (客人已約滿 / 不能選)</option>`;
           } else {
-            return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (不開放 / 已約滿)</option>`;
+            const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+            return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
           }
         }).join('');
 
         // 2. 生成拉選式管理選單 (純拉選，非點選式)
-        const slotToggleOptionsHtml = item.slots
-          .filter(s => s.status !== 'blocked') // 只列出可由晴天老師操作的時段
-          .map(s => {
-            if (s.status === 'avail') {
-              return `<option value="${s.time}|booked">👉 將 ${s.time} 黑掉 (客約額滿)</option>`;
-            } else {
-              return `<option value="${s.time}|avail">👉 將 ${s.time} 恢復 (重新開放)</option>`;
-            }
-          }).join('');
+        const slotToggleOptionsHtml = isAdmin
+          ? item.slots
+              .filter(s => s.status !== 'blocked')
+              .map(s => {
+                if (s.status === 'avail') {
+                  return `<option value="${s.time}|booked">👉 將 ${s.time} 黑掉 (客約額滿)</option>`;
+                } else {
+                  return `<option value="${s.time}|avail">👉 將 ${s.time} 恢復 (重新開放)</option>`;
+                }
+              }).join('')
+          : '';
+
+        const holidayBadgeHtml = holidayName
+          ? `<div class="tw-holiday-tag">${holidayName}</div>`
+          : '';
+
+        const adminNoteHtml = (isAdmin && item.privateNote)
+          ? `<div style="font-size: 0.68em; font-weight: 800; color: #7a5813; background: #fff8e8; border: 1px solid rgba(171,130,37,0.45); border-radius: 5px; padding: 2px 5px; margin-bottom: 5px; line-height: 1.3;">🔐 ${item.privateNote}</div>`
+          : '';
 
         cell.innerHTML = `
           <div>
             <div class="block-header" style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px dashed rgba(180, 150, 90, 0.3); padding-bottom: 4px; margin-bottom: 6px;">
               <div style="display: flex; align-items: baseline; gap: 3px;">
                 <span class="day-num" style="font-size: 1.3em; font-weight: 900; line-height: 1;">${item.day}</span>
-                <span style="font-size: 0.76em; color: var(--ink-light); font-weight: 700;">週${item.week}</span>
+                <span class="day-week" style="font-size: 0.76em; color: var(--ink-light); font-weight: 700;">週${item.week}</span>
               </div>
               <span style="font-size: 0.72em; font-weight: 800; white-space: nowrap; color: ${item.status === 'avail' ? 'var(--jade-text)' : 'var(--stone-text)'};">
                 ${item.status === 'avail' ? '🟢可約' : '⚪約滿'}
               </span>
             </div>
+            ${holidayBadgeHtml}
+            ${adminNoteHtml}
             
             <!-- 1. 當日主狀態 (管理專用) -->
             <div class="admin-only" style="margin: 4px 0;" onclick="event.stopPropagation()">
@@ -1798,28 +2277,42 @@
         return true;
       });
 
+      const isAdmin = appMode === 'admin';
+
       filtered.forEach(item => {
+        const holidayName = getTaiwanHoliday(activeYear, activeMonth, item.day);
         const row = document.createElement('div');
-        row.className = 'list-card';
+        row.className = `list-card${holidayName ? ' is-tw-holiday' : ''}`;
 
         const slotOptionsHtml = item.slots.map(s => {
           const isSelected = item.selectedSlot === s.time;
           if (s.status === 'avail') {
             return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
           } else {
-            return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${s.status === 'booked' ? '已約滿' : '不開放'} / 不能選)</option>`;
+            const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+            return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
           }
         }).join('');
 
-        const slotToggleOptionsHtml = item.slots
-          .filter(s => s.status !== 'blocked')
-          .map(s => {
-            if (s.status === 'avail') {
-              return `<option value="${s.time}|booked">👉 將 ${s.time} 黑掉 (客約額滿)</option>`;
-            } else {
-              return `<option value="${s.time}|avail">👉 將 ${s.time} 恢復 (重新開放)</option>`;
-            }
-          }).join('');
+        const slotToggleOptionsHtml = isAdmin
+          ? item.slots
+              .filter(s => s.status !== 'blocked')
+              .map(s => {
+                if (s.status === 'avail') {
+                  return `<option value="${s.time}|booked">👉 將 ${s.time} 黑掉 (客約額滿)</option>`;
+                } else {
+                  return `<option value="${s.time}|avail">👉 將 ${s.time} 恢復 (重新開放)</option>`;
+                }
+              }).join('')
+          : '';
+
+        const listHolidayHtml = holidayName
+          ? `<div class="tw-holiday-tag" style="margin-top: 3px; margin-bottom: 2px;">${holidayName}</div>`
+          : '';
+
+        const listAdminNote = (isAdmin && item.privateNote)
+          ? `<div style="font-size: 0.76em; color: #7a5813; font-weight: 800; margin-top: 2px;">🔐 ${item.privateNote}</div>`
+          : '';
 
         row.innerHTML = `
           <div style="display: flex; align-items: center; gap: 16px;">
@@ -1828,10 +2321,12 @@
               <span class="c-week">週${item.week}</span>
             </div>
             <div class="list-details">
-              <h4>12月${item.day}日 (週${item.week})</h4>
+              <h4 class="list-day-title">${activeMonth}月${item.day}日 (週${item.week})</h4>
+              ${listHolidayHtml}
               <div style="font-size: 0.82em; color: var(--gold-dark); font-weight: 700; margin-top: 2px;">
-                目前選取：${item.selectedSlot}
+                目前選取：${item.status === 'full' ? '已約滿' : item.selectedSlot}
               </div>
+              ${listAdminNote}
             </div>
           </div>
 
@@ -1885,24 +2380,29 @@
       const item = schedule.find(d => d.day === day);
       if (!item) return;
       activeDay = day;
+      const isAdmin = appMode === 'admin';
 
-      document.getElementById('mTitle').innerText = `12月 ${item.day}日 (週${item.week})`;
-      document.getElementById('mSubHead').innerText = `2026 年 12 月 • 晴天老師預約排程`;
+      const holidayName = getTaiwanHoliday(activeYear, activeMonth, item.day);
+      const mTitleEl = document.getElementById('mTitle');
+      mTitleEl.innerText = holidayName
+        ? `${activeMonth}月 ${item.day}日 (週${item.week}) ・ ${holidayName}`
+        : `${activeMonth}月 ${item.day}日 (週${item.week})`;
+      mTitleEl.classList.toggle('holiday-red-text', Boolean(holidayName));
+      document.getElementById('mSubHead').innerText = `${activeYear} 年 ${activeMonth} 月 • 晴天老師預約排程`;
 
       const statusSel = document.getElementById('modalStatusSelect');
       statusSel.value = item.status;
       statusSel.className = `luxury-select ${item.status}`;
 
-      // 拉選式時段選單（整點與30分・黑掉時段不能選）
+      // 拉選式時段選單（民眾僅顯示「已約滿」，絕不洩漏私人行程原因）
       const slotSel = document.getElementById('modalSlotSelect');
       slotSel.innerHTML = item.slots.map(s => {
         const isSelected = item.selectedSlot === s.time;
         if (s.status === 'avail') {
           return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
-        } else if (s.status === 'booked') {
-          return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (客人已約滿 / 不能選)</option>`;
         } else {
-          return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (不開放 / 已約滿)</option>`;
+          const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+          return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
         }
       }).join('');
 
@@ -1981,6 +2481,9 @@
     function applyAppModeUI() {
       document.body.classList.toggle('mode-guest', appMode === 'guest');
       document.body.classList.toggle('mode-admin', appMode === 'admin');
+      rebuildMonthSwitcher();
+      render();
+      updateCounts();
     }
 
     function openDirectLineChat() {
@@ -2013,7 +2516,7 @@
 
       return `晴天老師您好！我想跟您預約時間：
 
-🗓️ 預約日期：2026年 12月 ${item.day}日 (週${item.week})
+🗓️ 預約日期：${activeYear}年 ${activeMonth}月 ${item.day}日 (週${item.week})
 ⏰ 預約時段：${slot}
 🎯 預約項目：${service}${classExtraLines}
 👤 預約稱呼：${name}
@@ -2179,7 +2682,7 @@ ${note ? `📝 備註需求：${note}\n` : ''}
       if (box) {
         box.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      showInkToast(`☑️ 已選取 12/${day}，請直接打勾多個時段後按「一次黑掉」`);
+      showInkToast(`☑️ 已選取 ${activeMonth}/${day}，請直接打勾多個時段後按「一次黑掉」`);
     }
 
     function onBatchDayToggle(day, checked) {
@@ -2250,7 +2753,7 @@ ${note ? `📝 備註需求：${note}\n` : ''}
       const hintEl = document.getElementById('batchSingleDayHint');
       if (hintEl) {
         hintEl.innerHTML = singleDayItem
-          ? `📌 目前鎖定 <strong>12/${singleDayItem.day} (週${singleDayItem.week})</strong>：下方圓點顯示該日目前狀態（🟢 可約 ／ ⬛ 已黑掉）。`
+          ? `📌 目前鎖定 <strong>${activeMonth}/${singleDayItem.day} (週${singleDayItem.week})</strong>：下方圓點顯示該日目前狀態（🟢 可約 ／ ⬛ 已黑掉）。`
           : `💡 提示：若只勾選「單一日期」，下方時段會同時顯示目前狀態（🟢 可約 ／ ⬛ 已黑掉）。`;
       }
 
@@ -2316,19 +2819,24 @@ ${note ? `📝 備註需求：${note}\n` : ''}
     }
 
     function applyWeeklyRulesToMonth() {
+      const meta = getMonthMeta(activeYear, activeMonth);
+      const blackoutDays = NEW_YEAR_BLACKOUTS[meta.key] || [];
       schedule.forEach(item => {
-        item.slots = getWeekDefaultSlots(item.week);
+        const isBlackout = blackoutDays.includes(item.day);
+        item.slots = isBlackout
+          ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }))
+          : getWeekDefaultSlots(item.week, activeYear, activeMonth);
         const hasAvail = item.slots.some(s => s.status === 'avail');
         item.status = hasAvail ? 'avail' : 'full';
         const firstAvail = item.slots.find(s => s.status === 'avail');
         item.selectedSlot = firstAvail ? firstAvail.time : '已約滿';
       });
 
-      localStorage.setItem(LOCAL_SCHEDULE_KEY, JSON.stringify(schedule));
+      localStorage.setItem(getScheduleStorageKey(activeYear, activeMonth), JSON.stringify(schedule));
       render();
       updateCounts();
       toggleWeeklyBatchVault();
-      showInkToast('⚡ 已將整點與半點規律套用至 12 月整月！');
+      showInkToast(`⚡ 已將整點與半點規律套用至 ${activeYear} 年 ${activeMonth} 月整月！`);
     }
 
     function initAll() {
