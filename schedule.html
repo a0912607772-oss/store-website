@@ -1619,6 +1619,50 @@
       '2027-01': [1]
     };
 
+    // 2027 年度固定外派／保留不開放日期（共 12 日全天黑掉；民眾僅顯示已約滿，老闆模式解碼顯示專屬標記）
+    const CLIENT_RESERVED_DATES = {
+      '2027-01': [20],
+      '2027-02': [24],
+      '2027-03': [24],
+      '2027-04': [14],
+      '2027-05': [19],
+      '2027-06': [16],
+      '2027-07': [21],
+      '2027-08': [18],
+      '2027-09': [8],
+      '2027-10': [20],
+      '2027-11': [17],
+      '2027-12': [22]
+    };
+
+    const OWNER_RESERVED_TAG_CODES = [23574, 40670];
+
+    function getOwnerReservedTag() {
+      if (typeof appMode === 'undefined' || appMode !== 'admin') return '';
+      return String.fromCharCode(...OWNER_RESERVED_TAG_CODES);
+    }
+
+    function isClientReservedDate(year, month, day) {
+      const list = CLIENT_RESERVED_DATES[getMonthKey(year, month)] || [];
+      return list.includes(day);
+    }
+
+    function resolveOwnerPrivateNote(item, year = activeYear, month = activeMonth) {
+      if (typeof appMode === 'undefined' || appMode !== 'admin') return '';
+      if (item && (item.privateCode === 'owner_reserved' || isClientReservedDate(year, month, item.day))) {
+        return getOwnerReservedTag();
+      }
+      return (item && item.privateNote) ? item.privateNote : '';
+    }
+
+    function resolveOwnerSlotReason(item, slot, year = activeYear, month = activeMonth) {
+      if (typeof appMode === 'undefined' || appMode !== 'admin') return '已約滿';
+      if (item && (item.privateCode === 'owner_reserved' || isClientReservedDate(year, month, item.day))) {
+        return getOwnerReservedTag();
+      }
+      return (slot && slot.reason) ? slot.reason : '已約滿';
+    }
+
     // 行政院人事行政總處核定「116年（西元2027年）政府行政機關辦公日曆表」台灣國定假日及補假日（含 2026/12/25 行憲紀念日）
     // 屬公開國定假日資訊：日曆以紅字顯示（民眾檢視顯示於開放月份；老闆檢視全年 12 個月皆顯示）
     const TW_NATIONAL_HOLIDAYS = {
@@ -1674,7 +1718,7 @@
     }
 
     function getScheduleStorageKey(year, month) {
-      return `sunny_wuxia_schedule_v40_${year}_${String(month).padStart(2, '0')}_pin772`;
+      return `sunny_wuxia_schedule_v41_${year}_${String(month).padStart(2, '0')}_pin772`;
     }
 
     function getPublicOpenMonthKeys() {
@@ -1795,15 +1839,21 @@
       for (let day = 1; day <= meta.daysInMonth; day++) {
         const week = WEEK_CHARS[(meta.offset + day - 1) % 7];
         const isBlackout = blackoutDays.includes(day);
+        const isReserved = isClientReservedDate(year, month, day);
         const slots = isBlackout
           ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }))
-          : getWeekDefaultSlots(week, year, month);
+          : isReserved
+            ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '' }))
+            : getWeekDefaultSlots(week, year, month);
         const hasAvail = slots.some(s => s.status === 'avail');
         const firstAvail = slots.find(s => s.status === 'avail');
 
         let privateNote = '';
+        let privateCode = '';
         if (isBlackout) {
           privateNote = '元旦當天不排程';
+        } else if (isReserved) {
+          privateCode = 'owner_reserved';
         } else if (week === '五') {
           privateNote = (year === 2026 && month === 12)
             ? '英業達駐點＋夜間進修'
@@ -1823,6 +1873,7 @@
           week: week,
           status: hasAvail ? 'avail' : 'full',
           selectedSlot: firstAvail ? firstAvail.time : '已約滿',
+          privateCode: privateCode,
           privateNote: privateNote,
           slots: slots,
           service: '💆 專業經絡調理 (60分鐘)',
@@ -2209,7 +2260,7 @@
           if (s.status === 'avail') {
             return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
           } else {
-            const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+            const labelText = isAdmin ? resolveOwnerSlotReason(item, s, activeYear, activeMonth) : '已約滿';
             return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
           }
         }).join('');
@@ -2231,8 +2282,9 @@
           ? `<div class="tw-holiday-tag">${holidayName}</div>`
           : '';
 
-        const adminNoteHtml = (isAdmin && item.privateNote)
-          ? `<div style="font-size: 0.68em; font-weight: 800; color: #7a5813; background: #fff8e8; border: 1px solid rgba(171,130,37,0.45); border-radius: 5px; padding: 2px 5px; margin-bottom: 5px; line-height: 1.3;">🔐 ${item.privateNote}</div>`
+        const resolvedAdminNote = isAdmin ? resolveOwnerPrivateNote(item, activeYear, activeMonth) : '';
+        const adminNoteHtml = resolvedAdminNote
+          ? `<div style="font-size: 0.68em; font-weight: 800; color: #7a5813; background: #fff8e8; border: 1px solid rgba(171,130,37,0.45); border-radius: 5px; padding: 2px 5px; margin-bottom: 5px; line-height: 1.3;">🔐 ${resolvedAdminNote}</div>`
           : '';
 
         const actionBtnHtml = bookable
@@ -2335,7 +2387,7 @@
           if (s.status === 'avail') {
             return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
           } else {
-            const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+            const labelText = isAdmin ? resolveOwnerSlotReason(item, s, activeYear, activeMonth) : '已約滿';
             return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
           }
         }).join('');
@@ -2356,8 +2408,9 @@
           ? `<div class="tw-holiday-tag" style="margin-top: 3px; margin-bottom: 2px;">${holidayName}</div>`
           : '';
 
-        const listAdminNote = (isAdmin && item.privateNote)
-          ? `<div style="font-size: 0.76em; color: #7a5813; font-weight: 800; margin-top: 2px;">🔐 ${item.privateNote}</div>`
+        const resolvedListAdminNote = isAdmin ? resolveOwnerPrivateNote(item, activeYear, activeMonth) : '';
+        const listAdminNote = resolvedListAdminNote
+          ? `<div style="font-size: 0.76em; color: #7a5813; font-weight: 800; margin-top: 2px;">🔐 ${resolvedListAdminNote}</div>`
           : '';
 
         const listActionBtnHtml = bookable
@@ -2463,7 +2516,7 @@
         if (s.status === 'avail') {
           return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
         } else {
-          const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+          const labelText = isAdmin ? resolveOwnerSlotReason(item, s, activeYear, activeMonth) : '已約滿';
           return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
         }
       }).join('');
@@ -2948,9 +3001,19 @@ ${note ? `📝 備註需求：${note}\n` : ''}
       const blackoutDays = NEW_YEAR_BLACKOUTS[meta.key] || [];
       schedule.forEach(item => {
         const isBlackout = blackoutDays.includes(item.day);
-        item.slots = isBlackout
-          ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }))
-          : getWeekDefaultSlots(item.week, activeYear, activeMonth);
+        const isReserved = isClientReservedDate(activeYear, activeMonth, item.day);
+        if (isBlackout) {
+          item.slots = ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }));
+          item.privateCode = '';
+          item.privateNote = '元旦當天不排程';
+        } else if (isReserved) {
+          item.slots = ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '' }));
+          item.privateCode = 'owner_reserved';
+          item.privateNote = '';
+        } else {
+          item.slots = getWeekDefaultSlots(item.week, activeYear, activeMonth);
+          item.privateCode = '';
+        }
         const hasAvail = item.slots.some(s => s.status === 'avail');
         item.status = hasAvail ? 'avail' : 'full';
         const firstAvail = item.slots.find(s => s.status === 'avail');
