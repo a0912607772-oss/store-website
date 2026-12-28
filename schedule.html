@@ -1524,19 +1524,22 @@
         </div>
 
         <!-- 按鈕群 -->
+        <div id="modalFullNotice" style="display: none; background: #f5f5f4; color: #57534e; border: 1.5px solid #d6d3d1; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 0.86em; font-weight: 800; text-align: center;">
+          ⚪ 此日期目前全時段已約滿，不提供 LINE 預約。
+        </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button class="btn-line" onclick="sendToLine()" style="background: #06c755; color: #fff; font-weight: 800; font-size: 1.02em; padding: 12px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(6,199,85,0.25);">
+          <button type="button" id="btnSendLine" class="btn-line" onclick="sendToLine()" style="background: #06c755; color: #fff; font-weight: 800; font-size: 1.02em; padding: 12px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(6,199,85,0.25);">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.03 1.8 5.69 4.54 7.21-.2.7-.72 2.53-.83 2.92-.13.48.18.47.38.34.26-.17 3.58-2.43 4.2-2.86.56.09 1.13.14 1.71.14 5.52 0 10-3.92 10-8.75S17.52 2 12 2z"/>
             </svg>
             🟢 開啟 LINE 傳送預約給晴天老師
           </button>
           
-          <button class="luxury-btn" onclick="openDirectLineChat()" style="background: #f0fdf4; color: #166534; border: 1.5px solid #22c55e; padding: 9px; font-weight: 700; border-radius: 8px; cursor: pointer;">
+          <button type="button" id="btnDirectLine" class="luxury-btn" onclick="openDirectLineChat()" style="background: #f0fdf4; color: #166534; border: 1.5px solid #22c55e; padding: 9px; font-weight: 700; border-radius: 8px; cursor: pointer;">
             💬 開啟晴天老師 LINE 官方對話室 (@221tnncp)
           </button>
 
-          <button class="btn-copy" onclick="copyLetter()" style="background: #f8f3e8; color: var(--ink-black); border: 1.5px solid var(--gold-mid); padding: 8px; font-weight: 700; border-radius: 8px; cursor: pointer;">
+          <button type="button" id="btnCopyLetter" class="btn-copy" onclick="copyLetter()" style="background: #f8f3e8; color: var(--ink-black); border: 1.5px solid var(--gold-mid); padding: 8px; font-weight: 700; border-radius: 8px; cursor: pointer;">
             📋 一鍵複製預約文字
           </button>
         </div>
@@ -2144,13 +2147,28 @@
       saveSchedule();
     }
 
+    function isDayBookable(item) {
+      return Boolean(item && item.status === 'avail' && Array.isArray(item.slots) && item.slots.some(s => s.status === 'avail'));
+    }
+
+    function getValidBookableSlot(item, preferredSlot) {
+      if (!isDayBookable(item)) return '';
+      const cand = preferredSlot || item.selectedSlot;
+      const match = item.slots.find(s => s.time === cand && s.status === 'avail');
+      if (match) return match.time;
+      const firstAvail = item.slots.find(s => s.status === 'avail');
+      return firstAvail ? firstAvail.time : '';
+    }
+
     // 下拉選單選擇時段
     function onSelectSlot(day, newSlotTime) {
       const item = schedule.find(d => d.day === day);
       if (!item) return;
-      item.selectedSlot = newSlotTime;
+      const valid = item.slots.find(s => s.time === newSlotTime && s.status === 'avail');
+      if (!valid) return;
+      item.selectedSlot = valid.time;
       localStorage.setItem(getScheduleStorageKey(activeYear, activeMonth), JSON.stringify(schedule));
-      showInkToast(`⏰ ${activeMonth}/${day} 已選取時段：${newSlotTime}`);
+      showInkToast(`⏰ ${activeMonth}/${day} 已選取時段：${valid.time}`);
     }
 
     function renderCal() {
@@ -2174,13 +2192,20 @@
         if (currentFilter === 'full' && item.status !== 'full') visible = false;
 
         const holidayName = getTaiwanHoliday(activeYear, activeMonth, item.day);
+        const bookable = isDayBookable(item);
+        const activeSlot = getValidBookableSlot(item, item.selectedSlot);
+        if (bookable && activeSlot) item.selectedSlot = activeSlot;
+
         const cell = document.createElement('div');
         cell.className = `grid-block ${item.status}${holidayName ? ' is-tw-holiday' : ''}`;
         if (!visible) cell.style.opacity = '0.15';
 
         // 1. 生成可預約時段下拉選單（民眾僅顯示「已約滿」，絕不顯示私人行程原因；老闆模式才顯示原因）
-        const slotOptionsHtml = item.slots.map(s => {
-          const isSelected = item.selectedSlot === s.time;
+        const placeholderOpt = !bookable
+          ? `<option value="" selected disabled>⚪ 當日已約滿</option>`
+          : '';
+        const slotOptionsHtml = placeholderOpt + item.slots.map(s => {
+          const isSelected = bookable && item.selectedSlot === s.time;
           if (s.status === 'avail') {
             return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
           } else {
@@ -2210,6 +2235,24 @@
           ? `<div style="font-size: 0.68em; font-weight: 800; color: #7a5813; background: #fff8e8; border: 1px solid rgba(171,130,37,0.45); border-radius: 5px; padding: 2px 5px; margin-bottom: 5px; line-height: 1.3;">🔐 ${item.privateNote}</div>`
           : '';
 
+        const actionBtnHtml = bookable
+          ? `<div style="text-align: center; margin-top: 8px;">
+               <button type="button" class="luxury-btn" onclick="openModal(${item.day})" style="width: 100%; box-sizing: border-box; padding: 6px 3px; font-size: 0.76em; font-weight: 800; background: var(--gold-dark); color: #fff; border: 1px solid var(--gold-bright); border-radius: 5px; cursor: pointer; white-space: nowrap;">
+                 預約 / LINE ↗
+               </button>
+             </div>`
+          : isAdmin
+            ? `<div style="text-align: center; margin-top: 8px;">
+                 <button type="button" class="luxury-btn" onclick="openModal(${item.day})" style="width: 100%; box-sizing: border-box; padding: 6px 3px; font-size: 0.74em; font-weight: 800; background: #57534e; color: #fff; border: 1px solid #a8a29e; border-radius: 5px; cursor: pointer; white-space: nowrap;">
+                   ⚙️ 調整當日狀態
+                 </button>
+               </div>`
+            : `<div style="text-align: center; margin-top: 8px;">
+                 <button type="button" class="luxury-btn" disabled aria-disabled="true" style="width: 100%; box-sizing: border-box; padding: 6px 3px; font-size: 0.76em; font-weight: 800; background: #e7e5e4; color: #78716c; border: 1px solid #d6d3d1; border-radius: 5px; cursor: not-allowed; white-space: nowrap; opacity: 0.75;">
+                   ⚪ 已約滿
+                 </button>
+               </div>`;
+
         cell.innerHTML = `
           <div>
             <div class="block-header" style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px dashed rgba(180, 150, 90, 0.3); padding-bottom: 4px; margin-bottom: 6px;">
@@ -2217,8 +2260,8 @@
                 <span class="day-num" style="font-size: 1.3em; font-weight: 900; line-height: 1;">${item.day}</span>
                 <span class="day-week" style="font-size: 0.76em; color: var(--ink-light); font-weight: 700;">週${item.week}</span>
               </div>
-              <span style="font-size: 0.72em; font-weight: 800; white-space: nowrap; color: ${item.status === 'avail' ? 'var(--jade-text)' : 'var(--stone-text)'};">
-                ${item.status === 'avail' ? '🟢可約' : '⚪約滿'}
+              <span style="font-size: 0.72em; font-weight: 800; white-space: nowrap; color: ${bookable ? 'var(--jade-text)' : 'var(--stone-text)'};">
+                ${bookable ? '🟢可約' : '⚪約滿'}
               </span>
             </div>
             ${holidayBadgeHtml}
@@ -2237,7 +2280,7 @@
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
                 <span style="font-size: 0.70em; font-weight: 800; color: var(--gold-dark);">⏰ 預約時段：</span>
               </div>
-              <select class="luxury-select" style="width: 100%; box-sizing: border-box; padding: 5px 6px; font-size: 0.82em; font-weight: 700; color: var(--ink-black); background: #ffffff; border: 1.5px solid var(--gold-bright); border-radius: 6px; outline: none;" onchange="onSelectSlot(${item.day}, this.value)">
+              <select class="luxury-select" ${!bookable && !isAdmin ? 'disabled aria-disabled="true"' : ''} style="width: 100%; box-sizing: border-box; padding: 5px 6px; font-size: 0.82em; font-weight: 700; color: ${bookable ? 'var(--ink-black)' : '#78716c'}; background: ${bookable ? '#ffffff' : '#f5f5f4'}; border: 1.5px solid ${bookable ? 'var(--gold-bright)' : '#d6d3d1'}; border-radius: 6px; outline: none; ${!bookable && !isAdmin ? 'cursor: not-allowed;' : ''}" onchange="onSelectSlot(${item.day}, this.value)">
                 ${slotOptionsHtml}
               </select>
             </div>
@@ -2254,12 +2297,8 @@
             </div>
           </div>
 
-          <!-- 4. 詳細預約資訊與 LINE 傳送 -->
-          <div style="text-align: center; margin-top: 8px;" onclick="openModal(${item.day})">
-            <button class="luxury-btn" style="width: 100%; box-sizing: border-box; padding: 6px 3px; font-size: 0.76em; font-weight: 800; background: var(--gold-dark); color: #fff; border: 1px solid var(--gold-bright); border-radius: 5px; cursor: pointer; white-space: nowrap;">
-              預約 / LINE ↗
-            </button>
-          </div>
+          <!-- 4. 詳細預約資訊與 LINE 傳送（已約滿日期不提供民眾 LINE 預約） -->
+          ${actionBtnHtml}
         `;
 
         container.appendChild(cell);
@@ -2281,11 +2320,18 @@
 
       filtered.forEach(item => {
         const holidayName = getTaiwanHoliday(activeYear, activeMonth, item.day);
+        const bookable = isDayBookable(item);
+        const activeSlot = getValidBookableSlot(item, item.selectedSlot);
+        if (bookable && activeSlot) item.selectedSlot = activeSlot;
+
         const row = document.createElement('div');
         row.className = `list-card${holidayName ? ' is-tw-holiday' : ''}`;
 
-        const slotOptionsHtml = item.slots.map(s => {
-          const isSelected = item.selectedSlot === s.time;
+        const placeholderOpt = !bookable
+          ? `<option value="" selected disabled>⚪ 當日已約滿</option>`
+          : '';
+        const slotOptionsHtml = placeholderOpt + item.slots.map(s => {
+          const isSelected = bookable && item.selectedSlot === s.time;
           if (s.status === 'avail') {
             return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
           } else {
@@ -2314,6 +2360,18 @@
           ? `<div style="font-size: 0.76em; color: #7a5813; font-weight: 800; margin-top: 2px;">🔐 ${item.privateNote}</div>`
           : '';
 
+        const listActionBtnHtml = bookable
+          ? `<button type="button" class="luxury-btn" style="padding: 6px 12px; font-size: 0.82em;" onclick="openModal(${item.day})">
+               預約明細 / LINE
+             </button>`
+          : isAdmin
+            ? `<button type="button" class="luxury-btn" style="padding: 6px 12px; font-size: 0.82em; background: #57534e; color: #fff;" onclick="openModal(${item.day})">
+                 ⚙️ 調整狀態
+               </button>`
+            : `<button type="button" class="luxury-btn" disabled aria-disabled="true" style="padding: 6px 12px; font-size: 0.82em; background: #e7e5e4; color: #78716c; border-color: #d6d3d1; cursor: not-allowed; opacity: 0.75;">
+                 ⚪ 已約滿
+               </button>`;
+
         row.innerHTML = `
           <div style="display: flex; align-items: center; gap: 16px;">
             <div class="list-date-box">
@@ -2324,7 +2382,7 @@
               <h4 class="list-day-title">${activeMonth}月${item.day}日 (週${item.week})</h4>
               ${listHolidayHtml}
               <div style="font-size: 0.82em; color: var(--gold-dark); font-weight: 700; margin-top: 2px;">
-                目前選取：${item.status === 'full' ? '已約滿' : item.selectedSlot}
+                目前選取：${!bookable ? '已約滿' : item.selectedSlot}
               </div>
               ${listAdminNote}
             </div>
@@ -2341,7 +2399,7 @@
 
             <div>
               <span style="font-size: 0.76em; font-weight: 800; color: var(--gold-dark); display: block; margin-bottom: 2px;">拉選時段 (整點/:30)：</span>
-              <select class="luxury-select" style="font-size: 0.85em; padding: 6px 8px; width: 170px;" onchange="onSelectSlot(${item.day}, this.value)">
+              <select class="luxury-select" ${!bookable && !isAdmin ? 'disabled aria-disabled="true"' : ''} style="font-size: 0.85em; padding: 6px 8px; width: 170px; ${!bookable && !isAdmin ? 'cursor: not-allowed; opacity: 0.75;' : ''}" onchange="onSelectSlot(${item.day}, this.value)">
                 ${slotOptionsHtml}
               </select>
             </div>
@@ -2360,9 +2418,7 @@
             </div>
 
             <div style="margin-top: 14px;">
-              <button class="luxury-btn" style="padding: 6px 12px; font-size: 0.82em;" onclick="openModal(${item.day})">
-                預約明細 / LINE
-              </button>
+              ${listActionBtnHtml}
             </div>
           </div>
         `;
@@ -2376,11 +2432,53 @@
       try { renderList(); } catch (e) { console.error('list error:', e); }
     }
 
+    function syncModalBookingActions(item) {
+      const bookable = isDayBookable(item);
+      const notice = document.getElementById('modalFullNotice');
+      if (notice) notice.style.display = bookable ? 'none' : 'block';
+      ['btnSendLine', 'btnDirectLine', 'btnCopyLetter'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.disabled = !bookable;
+        btn.setAttribute('aria-disabled', bookable ? 'false' : 'true');
+        btn.style.opacity = bookable ? '1' : '0.45';
+        btn.style.cursor = bookable ? 'pointer' : 'not-allowed';
+      });
+    }
+
+    function renderModalSlotOptions(item) {
+      const isAdmin = appMode === 'admin';
+      const bookable = isDayBookable(item);
+      const validSlot = getValidBookableSlot(item, item.selectedSlot);
+      if (bookable && validSlot) {
+        item.selectedSlot = validSlot;
+      }
+      const slotSel = document.getElementById('modalSlotSelect');
+      if (!slotSel) return;
+      const placeholderOpt = !bookable
+        ? `<option value="" selected disabled>⚪ 當日已約滿（無可約時段）</option>`
+        : '';
+      slotSel.innerHTML = placeholderOpt + item.slots.map(s => {
+        const isSelected = bookable && item.selectedSlot === s.time;
+        if (s.status === 'avail') {
+          return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
+        } else {
+          const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
+          return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
+        }
+      }).join('');
+      slotSel.disabled = !bookable && !isAdmin;
+    }
+
     function openModal(day) {
       const item = schedule.find(d => d.day === day);
       if (!item) return;
-      activeDay = day;
       const isAdmin = appMode === 'admin';
+      if (!isAdmin && !isDayBookable(item)) {
+        showInkToast('⚪ 該日已約滿，不提供 LINE 預約');
+        return;
+      }
+      activeDay = day;
 
       const holidayName = getTaiwanHoliday(activeYear, activeMonth, item.day);
       const mTitleEl = document.getElementById('mTitle');
@@ -2395,16 +2493,7 @@
       statusSel.className = `luxury-select ${item.status}`;
 
       // 拉選式時段選單（民眾僅顯示「已約滿」，絕不洩漏私人行程原因）
-      const slotSel = document.getElementById('modalSlotSelect');
-      slotSel.innerHTML = item.slots.map(s => {
-        const isSelected = item.selectedSlot === s.time;
-        if (s.status === 'avail') {
-          return `<option value="${s.time}" ${isSelected ? 'selected' : ''}>🟢 ${s.time} (可預約)</option>`;
-        } else {
-          const labelText = isAdmin ? (s.reason || '已約滿') : '已約滿';
-          return `<option value="${s.time}" disabled ${isSelected ? 'selected' : ''}>⬛ ${s.time} (${labelText} / 不能選)</option>`;
-        }
-      }).join('');
+      renderModalSlotOptions(item);
 
       const srvSel = document.getElementById('modalServiceSelect');
       srvSel.innerHTML = services.map(s =>
@@ -2412,6 +2501,7 @@
       ).join('');
 
       onModalServiceChange();
+      syncModalBookingActions(item);
       document.getElementById('inkModal').classList.add('open');
     }
 
@@ -2430,6 +2520,11 @@
     function onModalStatusChange(val) {
       onDirectStatusChange(activeDay, val);
       document.getElementById('modalStatusSelect').className = `luxury-select ${val}`;
+      const item = schedule.find(d => d.day === activeDay);
+      if (item) {
+        renderModalSlotOptions(item);
+        syncModalBookingActions(item);
+      }
     }
 
     function closeInkModal() {
@@ -2458,6 +2553,11 @@
     function exitAdminAccess() {
       appMode = 'guest';
       sessionStorage.removeItem('sunny_admin_auth');
+      closeInkModal();
+      ['servicesVault', 'weeklyBatchVault', 'batchCheckVault'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
       applyAppModeUI();
       showInkToast('🔒 已退出管理模式，切換為【顧客預約視角】');
     }
@@ -2487,7 +2587,15 @@
     }
 
     function openDirectLineChat() {
+      const item = schedule.find(d => d.day === activeDay);
+      const slotSel = document.getElementById('modalSlotSelect');
+      const validSlot = getValidBookableSlot(item, slotSel ? slotSel.value : '');
+      if (!validSlot) {
+        showInkToast('⚪ 此日期已約滿，不提供 LINE 預約');
+        return;
+      }
       const letter = buildLetter();
+      if (!letter) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(letter).catch(() => {});
       }
@@ -2497,11 +2605,12 @@
 
     function buildLetter() {
       const item = schedule.find(d => d.day === activeDay);
-      if (!item) return '';
+      if (!isDayBookable(item)) return '';
 
       const name = document.getElementById('mName').value.trim() || '（尚未填寫稱呼）';
       const slotSel = document.getElementById('modalSlotSelect');
-      const slot = (slotSel ? slotSel.value : '') || item.selectedSlot || '洽詢預約';
+      const slot = getValidBookableSlot(item, slotSel ? slotSel.value : '');
+      if (!slot) return '';
       const service = document.getElementById('modalServiceSelect').value;
       const isClassBooking = String(service || '').includes('揪課');
       const classHoursEl = document.getElementById('modalClassHours');
@@ -2525,7 +2634,15 @@ ${note ? `📝 備註需求：${note}\n` : ''}
     }
 
     function sendToLine() {
+      const item = schedule.find(d => d.day === activeDay);
+      const slotSel = document.getElementById('modalSlotSelect');
+      const validSlot = getValidBookableSlot(item, slotSel ? slotSel.value : '');
+      if (!validSlot) {
+        showInkToast('⚪ 此日期已約滿，不提供 LINE 預約');
+        return;
+      }
       const letter = buildLetter();
+      if (!letter) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(letter).catch(() => {});
       }
@@ -2535,7 +2652,15 @@ ${note ? `📝 備註需求：${note}\n` : ''}
     }
 
     function copyLetter() {
+      const item = schedule.find(d => d.day === activeDay);
+      const slotSel = document.getElementById('modalSlotSelect');
+      const validSlot = getValidBookableSlot(item, slotSel ? slotSel.value : '');
+      if (!validSlot) {
+        showInkToast('⚪ 此日期已約滿，無法複製預約文字');
+        return;
+      }
       const letter = buildLetter();
+      if (!letter) return;
       navigator.clipboard.writeText(letter).then(() => {
         showInkToast('✅ 預約文字已複製！');
       }).catch(e => {
