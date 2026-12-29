@@ -1635,7 +1635,7 @@
       '2027-12': [22]
     };
 
-    const OWNER_RESERVED_TAG_CODES = [23574, 40670];
+    const OWNER_FULL_BLACKOUT_DATES = {'2027-01':[21,31],'2027-06':[19,27],'2027-09':[26]}; const OWNER_PARTIAL_BLACKOUT_DATES = {'2027-03':[14],'2027-04':[11],'2027-05':[9],'2027-06':[13],'2027-07':[11],'2027-08':[8],'2027-09':[12]}; const OWNER_PARTIAL_BLACKOUT_TIMES = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00']; function isOwnerFullBlackoutDate(year,month,day){return (OWNER_FULL_BLACKOUT_DATES[getMonthKey(year,month)]||[]).includes(day);} function isOwnerPartialBlackoutSlot(year,month,day,time){return (OWNER_PARTIAL_BLACKOUT_DATES[getMonthKey(year,month)]||[]).includes(day) && OWNER_PARTIAL_BLACKOUT_TIMES.includes(time);} function applyPublishedBlackouts(items,year,month){items.forEach(item=>{const full=isClientReservedDate(year,month,item.day)||isOwnerFullBlackoutDate(year,month,item.day);item.slots=item.slots.map(slot=>(full||isOwnerPartialBlackoutSlot(year,month,item.day,slot.time))?{...slot,status:'booked',reason:''}:slot);const first=item.slots.find(s=>s.status==='avail');item.status=first?'avail':'full';item.selectedSlot=first?first.time:'已約滿';});return items;} const OWNER_RESERVED_TAG_CODES = [23574, 40670];
 
     function getOwnerReservedTag() {
       if (typeof appMode === 'undefined' || appMode !== 'admin') return '';
@@ -1839,12 +1839,12 @@
       for (let day = 1; day <= meta.daysInMonth; day++) {
         const week = WEEK_CHARS[(meta.offset + day - 1) % 7];
         const isBlackout = blackoutDays.includes(day);
-        const isReserved = isClientReservedDate(year, month, day);
+        const isReserved = isClientReservedDate(year, month, day); const isFullBlackout = isOwnerFullBlackoutDate(year, month, day);
         const slots = isBlackout
           ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }))
           : isReserved
             ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '' }))
-            : getWeekDefaultSlots(week, year, month);
+            : isFullBlackout ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '' })) : getWeekDefaultSlots(week, year, month).map(s => isOwnerPartialBlackoutSlot(year, month, day, s.time) ? { ...s, status: 'booked', reason: '' } : s);
         const hasAvail = slots.some(s => s.status === 'avail');
         const firstAvail = slots.find(s => s.status === 'avail');
 
@@ -1916,7 +1916,7 @@
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length === meta.daysInMonth && parsed[0].slots) {
-            return parsed;
+            return applyPublishedBlackouts(parsed, year, month);
           }
         } catch(e){}
       }
@@ -2107,7 +2107,7 @@
                 parsed.push('💆揪課');
               }
             }
-            return parsed;
+            return applyPublishedBlackouts(parsed, year, month);
           }
         } catch(e){}
       }
@@ -3001,7 +3001,7 @@ ${note ? `📝 備註需求：${note}\n` : ''}
       const blackoutDays = NEW_YEAR_BLACKOUTS[meta.key] || [];
       schedule.forEach(item => {
         const isBlackout = blackoutDays.includes(item.day);
-        const isReserved = isClientReservedDate(activeYear, activeMonth, item.day);
+        const isReserved = isClientReservedDate(activeYear, activeMonth, item.day); const isFullBlackout = isOwnerFullBlackoutDate(activeYear, activeMonth, item.day);
         if (isBlackout) {
           item.slots = ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '元旦當天不排程' }));
           item.privateCode = '';
@@ -3011,7 +3011,7 @@ ${note ? `📝 備註需求：${note}\n` : ''}
           item.privateCode = 'owner_reserved';
           item.privateNote = '';
         } else {
-          item.slots = getWeekDefaultSlots(item.week, activeYear, activeMonth);
+          item.slots = isFullBlackout ? ALL_HOURLY_SLOTS.map(t => ({ time: t, status: 'booked', reason: '' })) : getWeekDefaultSlots(item.week, activeYear, activeMonth).map(s => isOwnerPartialBlackoutSlot(activeYear, activeMonth, item.day, s.time) ? { ...s, status: 'booked', reason: '' } : s);
           item.privateCode = '';
         }
         const hasAvail = item.slots.some(s => s.status === 'avail');
